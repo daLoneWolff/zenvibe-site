@@ -51,6 +51,6 @@ Route::get('/sitemap.xml',function(){
  $xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
  foreach(Page::all() as $page)if(!str_contains($page->seo['robots'],'noindex'))
   $xml.='<url><loc>'.e($page->seo['canonical']).'</loc></url>';
- return response($xml.'</urlset/')->header('Content-Type','application/xml');
+ return response($xml.'</urlset>')->header('Content-Type','application/xml');
 });
 Route::get('/{path?}',fn($path='')=>App\Site::render(Page::where('path',trim($path,'/'))->firstOrFail()))->where('path','.*');

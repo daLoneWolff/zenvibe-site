@@ -92,9 +92,6 @@ document.querySelector('#showmap')?.addEventListener('click',function(){
  const listing=document.querySelector('.listing')
  if(!listing){
   search.onkeydown=e=>{if(e.key==='Enter')location.href='/blog/?q='+encodeURIComponent(search.value.trim())}
-  const go=document.createElement('button')
-  go.textContent='Search';go.className='btn railgo';go.onclick=()=>location.href='/blog/?q='+encodeURIComponent(search.value.trim())
-  search.parentNode.after(go)
   return
  }
  const items=Array.from(listing.children),sort=document.querySelector('#ordering'),choices=[...document.querySelectorAll('[data-choice]')],bar=document.querySelector('.resultbar'),clear=bar.querySelector('button')
@@ -123,6 +120,7 @@ document.querySelector('#showmap')?.addEventListener('click',function(){
  category=params.get('category')||'';tag=params.get('tag')||''
  if(sort){sort.value=params.get('sort')||'0';sort.onchange=refresh}
  search.oninput=refresh
+ search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();refresh()}}
  clear.onclick=()=>{category=tag=search.value='';if(sort)sort.value='0';refresh()}
  for(const b of choices)b.onclick=()=>{category=b.dataset.choice;tag='';refresh()}
  refresh()

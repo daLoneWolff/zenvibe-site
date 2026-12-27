@@ -3,6 +3,9 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Middleware;
 return Application::configure(basePath: dirname(__DIR__))
  ->withRouting(web:__DIR__.'/../routes/web.php', commands:__DIR__.'/../routes/console.php')
- ->withMiddleware(fn(Middleware $middleware)=>$middleware->redirectGuestsTo('/admin/login'))
+ ->withMiddleware(function(Middleware $middleware){
+  $middleware->redirectGuestsTo('/admin/login');
+  $middleware->append(\App\Http\SecurityHeaders::class);
+ })
  ->withExceptions(function(){})
  ->create();

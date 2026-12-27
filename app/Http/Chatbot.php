@@ -26,7 +26,16 @@ class Chatbot
         }
 
         try {
-            $result = $this->rag->chat($data['question'], $data['conversation_id'] ?? null);
+            $sessionConv = $request->session()->get('vz_chat_conv');
+            $requestedConv = $data['conversation_id'] ?? null;
+            $boundConv = ($requestedConv !== null && is_string($sessionConv) && hash_equals($sessionConv, $requestedConv))
+                ? $sessionConv
+                : null;
+
+            $result = $this->rag->chat($data['question'], $boundConv);
+            if (!empty($result['conversation_id'])) {
+                $request->session()->put('vz_chat_conv', $result['conversation_id']);
+            }
             return response()->json($result);
         } catch (Throwable $e) {
             report($e);

@@ -17,7 +17,8 @@
   <meta property="og:url" content="{{ $seo['canonical'] ?? '' }}">
   <meta property="og:type" content="{{ $ogType ?? 'website' }}">
   <meta property="og:image" content="{{ $seo['image'] ?? '' }}">
-  <link rel="icon" type="image/png" href="/assets/vibezen-logo.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v={{ filemtime(public_path('favicon.png')) }}">
+  <link rel="apple-touch-icon" href="/favicon.png?v={{ filemtime(public_path('favicon.png')) }}">
   <link rel="preload" href="/assets/vibezen-logo.png" as="image" type="image/png">
   <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,7 +38,7 @@
   <link rel="stylesheet" href="/assets/footer.css">
   <link rel="stylesheet" href="/assets/vibezen-redesign.css?v={{ filemtime(public_path('assets/vibezen-redesign.css')) }}">
   @if(!empty($schema))
-    <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP) !!}</script>
+    <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
   @endif
   <meta name="keywords" content="{{ $seo['keywords'] ?? '' }}">
   <meta name="twitter:card" content="summary_large_image">
@@ -56,7 +57,7 @@
   <x-site.footer :page="$page" :services="$services ?? collect()" :solutions="$solutions ?? collect()" :projects="$projects ?? collect()" :posts="$posts ?? collect()" />
   <x-site.christmas-promo />
   <div id="cursor-trail-root" style="display:contents"></div>
-  <script src="/assets/main.js"></script>
+  <script src="/assets/main.js?v={{ filemtime(public_path('assets/main.js')) }}"></script>
   <script src="/assets/motion.js"></script>
   <script src="/assets/services.js"></script>
   <script src="/assets/solutions.js"></script>

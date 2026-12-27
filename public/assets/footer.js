@@ -36,14 +36,15 @@
  <button type="button" class="vzFloat vzRobot" aria-expanded="false" aria-controls="vzHelper" aria-label="Open AI assistant">
  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8V5M3 15v5m26-5v5"/><circle cx="16" cy="3.5" r="1.1"/><rect x="6" y="8" width="20" height="18" rx="6"/><path d="M12 15v2m8-2v2m-7 4q3 2 6 0"/></svg></button>
  <div id="vzHelper" role="dialog" aria-label="Vibezen AI assistant" data-lenis-prevent hidden>
- <div class="vzCap"><div class="vzCapBrand"><span class="vzCapAvatar"><img src="/assets/vibezen-logo.png" alt=""><i></i></span><div><strong>Vibezen AI</strong><small>Online · Ask anything</small></div></div><div class="vzCapBtns"><button type="button" class="vzReset" title="New conversation" aria-label="Start new conversation">↺</button><button type="button" class="vzClose" aria-label="Close chatbot">×</button></div></div>
+ <div class="vzCap"><div class="vzCapBrand"><span class="vzCapAvatar"><img src="/assets/vibezen-logo.png" alt=""><i></i></span><div><strong>Vibezen AI</strong><small>Ask anything</small></div></div><div class="vzCapBtns"><button type="button" class="vzClose" aria-label="Minimize chatbot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
+ <div class="vzPull" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg><span>Pull down to refresh</span></div>
  <div class="vzMessages" role="log" aria-label="Conversation" aria-live="polite" data-lenis-prevent></div>
  <div class="vzChoices"></div>
- <form class="vzChatForm"><input type="text" class="vzChatInput" placeholder="Ask about our services, pricing..." maxlength="1500" autocomplete="off" aria-label="Type your message"><button type="submit" class="vzChatSend" aria-label="Send message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg></button></form>
+ <form class="vzChatForm"><input type="text" class="vzChatInput" placeholder="Ask about our services, pricing..." maxlength="1500" autocomplete="off" aria-label="Type your message"><button type="submit" class="vzChatSend" aria-label="Send message"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.478 2.404a.75.75 0 0 0-.926.941l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.404Z"/></svg></button></form>
  <a class="vzHuman" href="${wa}" target="_blank" rel="noopener noreferrer">Talk to our team on WhatsApp</a></div>`
  document.body.append(dock)
  const get=s=>dock.querySelector(s)
- const toggle=get('.vzRobot'),panel=get('#vzHelper'),close=get('.vzClose'),resetBtn=get('.vzReset'),log=get('.vzMessages'),choices=get('.vzChoices'),form=get('.vzChatForm'),input=get('.vzChatInput'),sendBtn=get('.vzChatSend')
+ const toggle=get('.vzRobot'),panel=get('#vzHelper'),close=get('.vzClose'),pullBar=get('.vzPull'),pullText=pullBar.querySelector('span'),log=get('.vzMessages'),choices=get('.vzChoices'),form=get('.vzChatForm'),input=get('.vzChatInput'),sendBtn=get('.vzChatSend')
  const starters=['What services do you offer?','Tell me about software pricing','How do I request a demo?','Where is Vibezen located?']
  let conversationId=null
  try{conversationId=sessionStorage.getItem('vz_chat_conv')||null}catch{}
@@ -154,8 +155,61 @@
  }
 
  form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)})
- resetBtn.addEventListener('click',resetChat)
  resetChat()
+
+ // Pull-to-refresh (touch + mouse drag down at top of chat)
+ let pullStartY=null,pullDist=0,pullActive=false,pullTimer=null
+ const PULL_TRIGGER=46,PULL_MAX=70
+ function startPull(y){
+  if(busy||log.scrollTop>0)return
+  pullStartY=y;pullDist=0;pullActive=false
+  clearTimeout(pullTimer)
+  pullBar.classList.remove('done','snap')
+ }
+ function movePull(y,e){
+  if(pullStartY===null)return
+  const dy=y-pullStartY
+  if(dy<=4||log.scrollTop>0){
+   if(pullActive){pullDist=0;pullBar.style.height='0px';pullBar.classList.remove('ready')}
+   return
+  }
+  pullActive=true
+  if(e&&e.cancelable)e.preventDefault()
+  pullDist=Math.min(PULL_MAX,dy*0.52)
+  pullBar.style.height=pullDist+'px'
+  const ready=pullDist>=PULL_TRIGGER
+  pullBar.classList.toggle('ready',ready)
+  pullText.textContent=ready?'Release to refresh chat':'Pull down to refresh'
+ }
+ function endPull(){
+  if(pullStartY===null)return
+  pullStartY=null
+  if(!pullActive){pullDist=0;return}
+  pullActive=false
+  pullBar.classList.add('snap')
+  if(pullDist>=PULL_TRIGGER&&!busy){
+   resetChat()
+   pullBar.classList.remove('ready')
+   pullBar.classList.add('done')
+   pullText.textContent='Chat refreshed'
+   pullBar.style.height='36px'
+   pullTimer=setTimeout(()=>{
+    pullBar.style.height='0px'
+    setTimeout(()=>pullBar.classList.remove('done','snap'),220)
+   },550)
+  }else{
+   pullBar.classList.remove('ready')
+   pullBar.style.height='0px'
+  }
+  pullDist=0
+ }
+ log.addEventListener('touchstart',e=>{if(e.touches.length===1)startPull(e.touches[0].clientY)},{passive:true})
+ log.addEventListener('touchmove',e=>{if(e.touches.length===1)movePull(e.touches[0].clientY,e)},{passive:false})
+ log.addEventListener('touchend',endPull)
+ log.addEventListener('touchcancel',endPull)
+ log.addEventListener('mousedown',e=>{if(e.button===0&&!e.target.closest('a,button'))startPull(e.clientY)})
+ window.addEventListener('mousemove',e=>{if(pullStartY!==null)movePull(e.clientY,e)})
+ window.addEventListener('mouseup',endPull)
 
  function open(on){
   panel.hidden=!on

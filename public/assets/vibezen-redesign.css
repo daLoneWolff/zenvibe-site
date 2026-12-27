@@ -4727,46 +4727,48 @@ body:not(.is-home) .arc-head:not(.blog-head) .crumb .crumb-current {
 }
 
 /* Blog Sidebar Widgets (hub + single articles) */
-.searchwidget .widget {
-  border-radius: 1.5rem;
-  border: 1px solid rgba(12, 25, 52, 0.14);
-  background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
-  box-shadow:
-    0 1px 3px rgba(12, 25, 52, 0.07),
-    0 10px 24px -6px rgba(12, 25, 52, 0.11),
-    0 20px 40px -16px rgba(12, 25, 52, 0.08);
-  padding: 1.5rem;
+.blog-search-removed {
+  display: none !important;
 }
-.searchwidget .widget h2 {
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  border-left: 0;
-  padding-left: 0;
-  margin: 0 0 1rem;
+.searchwidget .widget {
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+.searchwidget .widget h2,
+.searchwidget .railgo {
+  display: none !important;
+}
+.searchwidget .lookup {
+  position: relative;
+  display: block;
 }
 .searchwidget .lookup input,
 .singleblog .railbox .lookup input {
-  height: 3rem;
+  height: 3.15rem;
   border-radius: 999px;
   border: 1.5px solid rgba(12, 25, 52, 0.14);
-  background-color: var(--tint);
+  background-color: var(--white);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 0.94rem;
-  padding: 0 1.15rem 0 2.75rem;
+  font-size: 0.95rem;
+  padding: 0 1.25rem 0 2.95rem;
+  box-shadow:
+    0 1px 3px rgba(12, 25, 52, 0.06),
+    0 8px 20px -10px rgba(12, 25, 52, 0.1);
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 .searchwidget .lookup svg,
 .singleblog .railbox .lookup svg {
   top: 50%;
-  left: 0.95rem;
+  left: 1.05rem;
   transform: translateY(-50%);
-  width: 1.1rem;
-  height: 1.1rem;
-  color: rgba(12, 25, 52, 0.55);
+  width: 1.15rem;
+  height: 1.15rem;
+  color: rgba(12, 25, 52, 0.52);
+  pointer-events: none;
 }
 .searchwidget .lookup input:focus,
 .singleblog .railbox .lookup input:focus {
@@ -5470,7 +5472,7 @@ body:not(.is-home) section.get .grid {
 }
 body:not(.is-home) .inquiry {
   gap: 2rem;
-  align-items: start;
+  align-items: center;
 }
 body:not(.is-home) .inquiry form#enquiry {
   border-radius: 1.5rem;
@@ -6379,7 +6381,6 @@ body.is-home .hp-item svg {
   gap: 0.4rem;
   flex-shrink: 0;
 }
-.vzCap .vzReset,
 .vzCap .vzClose {
   width: 2.1rem;
   height: 2.1rem;
@@ -6387,15 +6388,52 @@ body.is-home .hp-item svg {
   border: 0;
   background: rgba(255, 255, 255, 0.16);
   color: var(--white);
-  font-size: 1.1rem;
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
-.vzCap .vzReset:hover,
+.vzCap .vzClose svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
 .vzCap .vzClose:hover {
   background: rgba(255, 255, 255, 0.28);
+  transform: translateY(1px);
+}
+.vzPull {
+  flex-shrink: 0;
+  height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: #edf2ff;
+  color: var(--cobalt);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  user-select: none;
+}
+.vzPull.snap {
+  transition: height 0.22s ease;
+}
+.vzPull svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+.vzPull.ready svg {
+  transform: rotate(180deg);
+}
+.vzPull.done {
+  background: #e8f7ef;
+  color: #15803d;
+}
+.vzPull.done svg {
+  display: none;
 }
 .vzMessages {
   flex: 1 1 auto !important;

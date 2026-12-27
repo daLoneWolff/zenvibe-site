@@ -30,19 +30,20 @@ class GeminiClient
         }
 
         $url = sprintf(
-            'https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent?key=%s',
-            urlencode($this->chatModel),
-            urlencode($this->apiKey)
+            'https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent',
+            urlencode($this->chatModel)
         );
 
-        $response = Http::timeout(30)->post($url, [
-            'contents' => [
-                ['parts' => [['text' => $prompt]]],
-            ],
-        ]);
+        $response = Http::timeout(30)
+            ->withHeaders(['x-goog-api-key' => $this->apiKey])
+            ->post($url, [
+                'contents' => [
+                    ['parts' => [['text' => $prompt]]],
+                ],
+            ]);
 
         if (!$response->successful()) {
-            throw new RuntimeException('Gemini generate failed: ' . $response->body());
+            throw new RuntimeException(sprintf('Gemini generate failed (HTTP %d).', $response->status()));
         }
 
         return trim((string) data_get($response->json(), 'candidates.0.content.parts.0.text', ''));
@@ -58,20 +59,21 @@ class GeminiClient
         }
 
         $url = sprintf(
-            'https://generativelanguage.googleapis.com/v1beta/models/%s:embedContent?key=%s',
-            urlencode($this->embeddingModel),
-            urlencode($this->apiKey)
+            'https://generativelanguage.googleapis.com/v1beta/models/%s:embedContent',
+            urlencode($this->embeddingModel)
         );
 
-        $response = Http::timeout(30)->post($url, [
-            'model' => 'models/' . $this->embeddingModel,
-            'content' => [
-                'parts' => [['text' => $text]],
-            ],
-        ]);
+        $response = Http::timeout(30)
+            ->withHeaders(['x-goog-api-key' => $this->apiKey])
+            ->post($url, [
+                'model' => 'models/' . $this->embeddingModel,
+                'content' => [
+                    'parts' => [['text' => $text]],
+                ],
+            ]);
 
         if (!$response->successful()) {
-            throw new RuntimeException('Gemini embed failed: ' . $response->body());
+            throw new RuntimeException(sprintf('Gemini embed failed (HTTP %d).', $response->status()));
         }
 
         $values = data_get($response->json(), 'embedding.values', []);

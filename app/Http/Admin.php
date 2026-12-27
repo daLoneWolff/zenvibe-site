@@ -26,7 +26,10 @@ class Admin {
  public function pages(Request $r){
   $q=Page::orderBy('section')->orderBy('id');
   if($r->filled('section'))$q->where('section',$r->string('section')->toString());
-  if($r->filled('q'))$q->where('label','like','%'.$r->string('q').'%');
+  if($r->filled('q')){
+   $like=addcslashes(mb_substr($r->string('q')->toString(),0,100),'\\%_');
+   $q->where('label','like','%'.$like.'%');
+  }
   return view('admin.pages',['pages'=>$q->get()]);
  }
  public function edit(Page $page){return view('admin.edit',compact('page'));}
@@ -49,7 +52,10 @@ class Admin {
  public function inbox(Request $r){
   $q=Enquiry::latest('id');
   foreach(['kind','status'] as $k)if($r->filled($k))$q->where($k,$r->string($k)->toString());
-  if($r->filled('q'))$q->where(fn($b)=>$b->where('email','like','%'.$r->string('q').'%')->orWhere('name','like','%'.$r->string('q').'%'));
+  if($r->filled('q')){
+   $like=addcslashes(mb_substr($r->string('q')->toString(),0,100),'\\%_');
+   $q->where(fn($b)=>$b->where('email','like','%'.$like.'%')->orWhere('name','like','%'.$like.'%'));
+  }
   return view('admin.inbox',['items'=>$q->paginate(20)->withQueryString()]);
  }
  public function read(Enquiry $enquiry){return view('admin.read',['item'=>$enquiry]);}

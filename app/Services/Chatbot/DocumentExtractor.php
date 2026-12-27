@@ -8,12 +8,15 @@ use ZipArchive;
 
 class DocumentExtractor
 {
+    private const MAX_TEXT_BYTES = 2 * 1024 * 1024;
+    private const MAX_DOCX_XML_BYTES = 10 * 1024 * 1024;
+
     public function extractFromPath(string $path, ?string $extension = null): string
     {
         $ext = strtolower($extension ?: pathinfo($path, PATHINFO_EXTENSION));
 
         return match ($ext) {
-            'txt', 'md', 'csv' => $this->clean((string) file_get_contents($path)),
+            'txt', 'md', 'csv' => $this->clean((string) file_get_contents($path, false, null, 0, self::MAX_TEXT_BYTES)),
             'pdf' => $this->extractPdf($path),
             'docx' => $this->extractDocx($path),
             default => throw new RuntimeException("Unsupported document format: .{$ext}"),
@@ -34,11 +37,29 @@ class DocumentExtractor
             throw new RuntimeException('Unable to open .docx archive.');
         }
 
-        $xml = $zip->getFromName('word/document.xml');
+        $stat = $zip->statName('word/document.xml');
+        if ($stat === false) {
+            $zip->close();
+            throw new RuntimeException('Invalid .docx file: missing word/document.xml.');
+        }
+
+        if (($stat['size'] ?? 0) > self::MAX_DOCX_XML_BYTES) {
+            $zip->close();
+            throw new RuntimeException('Document exceeds maximum allowed uncompressed size.');
+        }
+
+        $stream = $zip->getStream('word/document.xml');
+        if ($stream === false) {
+            $zip->close();
+            throw new RuntimeException('Unable to read word/document.xml from .docx archive.');
+        }
+
+        $xml = stream_get_contents($stream, self::MAX_DOCX_XML_BYTES + 1);
+        fclose($stream);
         $zip->close();
 
-        if ($xml === false) {
-            throw new RuntimeException('Invalid .docx file: missing word/document.xml.');
+        if ($xml === false || strlen($xml) > self::MAX_DOCX_XML_BYTES) {
+            throw new RuntimeException('Document exceeds maximum allowed uncompressed size.');
         }
 
         $text = preg_replace('/<\/w:p>/', "\n", $xml);

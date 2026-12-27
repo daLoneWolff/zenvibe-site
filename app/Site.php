@@ -72,8 +72,10 @@ class Site {
   $html=preg_replace_callback('~<title>.*?</title>~s',fn()=>'<title>'.e($s['title']).'</title>',$html);
   $html=preg_replace_callback('~<link rel="canonical" href="[^"]*">~',fn()=>'<link rel="canonical" href="'.e($s['canonical']).'">',$html);
   $html=preg_replace_callback('~(<script type="application/ld\+json">)(.*?)</script>~s',function($m)use($s){
-   $j=json_decode($m[2],true);$j['description']=$s['description'];$j['url']=$s['canonical'];$j['name']=$s['title'];
-   return $m[1].json_encode($j,JSON_HEX_TAG|JSON_HEX_AMP).'</script>';
+   $j=json_decode($m[2],true);
+   if(!is_array($j))$j=[];
+   $j['description']=$s['description'];$j['url']=$s['canonical'];$j['name']=$s['title'];
+   return $m[1].json_encode($j,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).'</script>';
   },$html);
   $add='<meta name="keywords" content="'.e($s['keywords']).'"><meta name="twitter:card" content="summary_large_image">';
   foreach(['title','description','image'] as $k)$add.='<meta name="twitter:'.$k.'" content="'.e($meta['og:'.$k]).'">';

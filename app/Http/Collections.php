@@ -10,7 +10,10 @@ class Collections {
  public function index(Request $r,string $module){
   abort_unless(isset(Entry::ROOT[$module]),404);
   $q=Entry::where('module',$module)->with('page')->latest('id');
-  if($r->filled('q'))$q->where('title','like','%'.$r->string('q').'%');
+  if($r->filled('q')){
+   $like=addcslashes(mb_substr($r->string('q')->toString(),0,100),'\\%_');
+   $q->where('title','like','%'.$like.'%');
+  }
   return view('admin.collections',['items'=>$q->paginate(20)->withQueryString(),'module'=>$module,'root'=>Entry::ROOT[$module]]);
  }
  public function form(string $module,?Entry $entry=null){
@@ -27,7 +30,9 @@ class Collections {
   abort_unless(isset(Entry::ROOT[$module])&&(!$entry||$module===$entry->module),404);
   $detail=!in_array($module,['Clients','Reviews']);
   $rules=['title'=>'required|string|max:180','summary'=>'required|string|max:1500','image'=>['nullable','string','max:2048',function($k,$v,$fail){
-    if(!preg_match('~^/assets/[A-Za-z0-9_./-]+$~D',$v)&&!(filter_var($v,FILTER_VALIDATE_URL)&&preg_match('~^https?://~i',$v)))$fail('Use an HTTP(S) image URL or /assets/ path.');
+    $safeLocal=!str_contains($v,'..')&&preg_match('~^/assets/[A-Za-z0-9_./-]+$~D',$v);
+    $safeRemote=filter_var($v,FILTER_VALIDATE_URL)&&preg_match('~^https?://~i',$v);
+    if(!$safeLocal&&!$safeRemote)$fail('Use an HTTP(S) image URL or /assets/ path.');
   }]];
   if($module==='Services')$rules['category']=['required',Rule::in(Entry::CATEGORIES)];
   elseif(in_array($module,['Projects','Blog','Reviews']))$rules['category']='required|string|max:90';
