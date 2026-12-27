@@ -1,0 +1,102 @@
+<?php
+
+namespace App\Http;
+
+use App\Services\Chatbot\RagService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Throwable;
+
+class Chatbot
+{
+    public function __construct(private readonly RagService $rag) {}
+
+    public function chat(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'question' => 'required|string|max:1500',
+            'conversation_id' => 'nullable|uuid',
+        ]);
+
+        if (!$this->rag->isConfigured()) {
+            return response()->json([
+                'error' => 'AI assistant is not configured yet. Please add GEMINI_API_KEY to your .env file.',
+            ], 503);
+        }
+
+        try {
+            $result = $this->rag->chat($data['question'], $data['conversation_id'] ?? null);
+            return response()->json($result);
+        } catch (Throwable $e) {
+            report($e);
+            return response()->json([
+                'error' => 'Sorry, I could not reach the AI assistant right now. Please try again or contact us on WhatsApp.',
+            ], 502);
+        }
+    }
+
+    public function listDocuments(): JsonResponse
+    {
+        $docs = DB::table('chatbot_documents as d')
+            ->leftJoin('chatbot_chunks as c', 'c.document_id', '=', 'd.id')
+            ->select('d.id', 'd.title', 'd.source_type', 'd.file_name', 'd.created_at', DB::raw('COUNT(c.id) as chunks_count'))
+            ->groupBy('d.id', 'd.title', 'd.source_type', 'd.file_name', 'd.created_at')
+            ->orderByDesc('d.id')
+            ->get();
+
+        return response()->json(['documents' => $docs]);
+    }
+
+    public function uploadDocument(Request $request): JsonResponse
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:pdf,docx,txt,md|max:10240',
+            'title' => 'nullable|string|max:200',
+        ]);
+
+        if (!$this->rag->isConfigured()) {
+            return response()->json(['error' => 'GEMINI_API_KEY is not configured.'], 503);
+        }
+
+        $file = $request->file('file');
+        try {
+            $chunks = $this->rag->indexFile(
+                $file->getRealPath(),
+                $request->input('title'),
+                $file->getClientOriginalName()
+            );
+        } catch (Throwable $e) {
+            report($e);
+            return response()->json([
+                'error' => 'Could not extract or index this document. Please check that the file is a valid PDF, DOCX, TXT, or MD file.',
+            ], 422);
+        }
+
+        return response()->json([
+            'message' => 'Document indexed successfully.',
+            'file' => $file->getClientOriginalName(),
+            'chunks' => $chunks,
+        ], 201);
+    }
+
+    public function deleteDocument(int $id): JsonResponse
+    {
+        $deleted = DB::table('chatbot_documents')->where('id', $id)->delete();
+        abort_unless($deleted > 0, 404);
+        return response()->json(['message' => 'Document deleted.']);
+    }
+
+    public function reindexCms(): JsonResponse
+    {
+        if (!$this->rag->isConfigured()) {
+            return response()->json(['error' => 'GEMINI_API_KEY is not configured.'], 503);
+        }
+
+        $chunks = $this->rag->indexCmsPages();
+        return response()->json([
+            'message' => 'CMS pages re-indexed successfully.',
+            'chunks' => $chunks,
+        ]);
+    }
+}

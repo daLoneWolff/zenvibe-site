@@ -1,0 +1,36 @@
+ [
+  {
+    name: "Bikash Gurung",
+    role: "Travel business owner, Pokhara",
+    service: "Web and mobile solutions",
+    quote:
+      "A mobile-friendly experience makes it easier for people to explore our services and send an enquiry, wherever they are.",
+    image: "/images/pokhara.jpg",
+    alt: "Boats on Phewa Lake with the mountains near Pokhara",
+    focus: "50% 50%",
+    avatar: "/images/reviewer-bikash.jpg",
+  },
+  {
+    name: "Anisha Karki",
+    role: "Small business owner, Lalitpur",
+    service: "Digital marketing",
+    quote:
+      "Having a clearer digital presence helps us share what makes our business special and connect with more of the right people.",
+    image: "/images/kathmandu-market.jpg",
+    alt: "A lively street market in Kathmandu, Nepal",
+    focus: "50% 50%",
+    avatar: "/images/reviewer-anisha.webp",
+  },
+  {
+    name: "Sushma Shrestha",
+    role: "Retail business owner, Kathmandu",
+    service: "Website development",
+    quote:
+      "Our website gives customers a simple way to discover our business and get in touch. It finally feels like our brand online.",
+    image: "/images/nepal-handicrafts.jpg",
+    alt: "A colorful handicraft storefront in Kathmandu, Nepal",
+    focus: "50% 50%",
+    avatar: "/images/reviewer-sushma.webp",
+  },
+];
+
