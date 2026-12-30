@@ -181,7 +181,6 @@
     let velY = 0;
     let angle = 0;
     let stretch = 1;
-    let lastBackRadius = 50;
 
     const frame = (now) => {
       requestAnimationFrame(frame);
@@ -195,15 +194,6 @@
       if (mode === "follow") {
         ring.x += (mouse.x - ring.x) * 0.18;
         ring.y += (mouse.y - ring.y) * 0.18;
-        if (now - lastMoveAt > 2500) {
-          const target = nearestText();
-          if (target) {
-            floatTarget = target;
-            floatFrom = { x: ring.x, y: ring.y };
-            mode = "float";
-            modeStartedAt = now;
-          }
-        }
       } else if (mode === "gone") {
         bubble.style.opacity = "0";
         return;
@@ -257,15 +247,11 @@
         while (delta < -Math.PI) delta += Math.PI * 2;
         angle += delta * 0.35;
       }
-      const targetStretch = 1 + Math.min(1.15, speed / 650);
+      const targetStretch = 1 + Math.min(0.42, speed / 1100);
       stretch += (targetStretch - stretch) * 0.22;
-      const backRadius = Math.max(6, Math.min(50, 50 - (stretch - 1) * 42));
-      if (Math.abs(backRadius - lastBackRadius) > 0.5) {
-        lastBackRadius = backRadius;
-        bubble.style.borderRadius = `${backRadius}% 50% 50% ${backRadius}% / 50% 50% 50% 50%`;
-      }
+      const squash = 1 / stretch;
       bubble.style.opacity = String(opacity);
-      bubble.style.transform = `translate3d(${ring.x - BUBBLE_SIZE / 2}px, ${ring.y - BUBBLE_SIZE / 2}px, 0) rotate(${angle}rad) scale(${(stretch * popScale).toFixed(3)}, ${((1 / Math.sqrt(stretch)) * popScale).toFixed(3)})`;
+      bubble.style.transform = `translate3d(${ring.x - BUBBLE_SIZE / 2}px, ${ring.y - BUBBLE_SIZE / 2}px, 0) rotate(${angle}rad) scale(${(stretch * popScale).toFixed(3)}, ${(squash * popScale).toFixed(3)})`;
     };
 
     requestAnimationFrame(frame);
@@ -690,8 +676,125 @@
     });
   }
 
+  // ---- Hero Typewriter Animation (Together -> Smart -> Digital) ----
+  function initHeroTypewriter() {
+    const el = document.querySelector("[data-hero-type]");
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const words = (el.getAttribute("data-hero-type") || "")
+      .split(/[|,]/)
+      .map((w) => w.trim())
+      .filter(Boolean);
+    if (words.length < 2) return;
+
+    const TYPE_MS = 135;
+    const DELETE_MS = 80;
+    const HOLD_MS = 2000;
+    const EMPTY_MS = 250;
+
+    let wordIdx = 0;
+    let charIdx = words[0].length;
+    let deleting = true;
+
+    function tick() {
+      const current = words[wordIdx];
+      if (deleting) {
+        charIdx = Math.max(0, charIdx - 1);
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) {
+          deleting = false;
+          wordIdx = (wordIdx + 1) % words.length;
+          setTimeout(tick, EMPTY_MS);
+        } else {
+          setTimeout(tick, DELETE_MS);
+        }
+      } else {
+        charIdx = Math.min(current.length, charIdx + 1);
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(tick, HOLD_MS);
+        } else {
+          setTimeout(tick, TYPE_MS);
+        }
+      }
+    }
+
+    setTimeout(tick, HOLD_MS);
+  }
+
+  // ---- 3D Perspective Gallery subtle pointer parallax (.folioFan) ----
+  function initFolioGallery3D() {
+    const gallery = document.querySelector(".folioFan");
+    if (!gallery) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+    gallery.addEventListener("pointermove", (e) => {
+      const r = gallery.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+      gallery.style.setProperty("--gal-ry", `${(nx * 6).toFixed(2)}deg`);
+      gallery.style.setProperty("--gal-rx", `${(-ny * 4).toFixed(2)}deg`);
+    });
+
+    gallery.addEventListener("pointerleave", () => {
+      gallery.style.setProperty("--gal-ry", "0deg");
+      gallery.style.setProperty("--gal-rx", "0deg");
+    });
+  }
+
+  // ---- Site-wide Dark Theme Preview Switcher ----
+  function initDarkThemePreview() {
+    const options = [
+      { id: "", label: "Light", swatch: "#ffffff" },
+      { id: "navy", label: "Midnight Navy", swatch: "#050b16" },
+      { id: "obsidian", label: "Obsidian", swatch: "#09090b" },
+      { id: "slate", label: "Deep Slate", swatch: "#0e1525" },
+    ];
+
+    const bar = document.createElement("div");
+    bar.className = "vz-theme-lab";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Dark theme preview styles");
+
+    function apply(styleId) {
+      if (styleId) {
+        document.documentElement.setAttribute("data-dark-style", styleId);
+      } else {
+        document.documentElement.removeAttribute("data-dark-style");
+      }
+      try {
+        localStorage.setItem("vz_dark_preview", styleId);
+      } catch {}
+      bar.querySelectorAll("button").forEach((b) => {
+        b.classList.toggle("is-active", (b.dataset.style || "") === styleId);
+      });
+    }
+
+    options.forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.style = opt.id;
+      btn.innerHTML = `<i style="background:${opt.swatch}"></i>${opt.label}`;
+      btn.addEventListener("click", () => apply(opt.id));
+      bar.appendChild(btn);
+    });
+
+    document.body.appendChild(bar);
+
+    let saved = "navy";
+    try {
+      const stored = localStorage.getItem("vz_dark_preview");
+      if (stored !== null) saved = stored;
+    } catch {}
+    apply(saved);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initHero();
+    initHeroTypewriter();
     initSmoothScroll();
     initCursorTrail();
     initTestimonialsCarousel();
@@ -699,7 +802,9 @@
     initMobileQuickSwipe();
     initStudioTilt();
     initProjectIcon3D();
+    initFolioGallery3D();
     initChristmasPromo();
     initUxRedesignDemo();
+    initDarkThemePreview();
   });
 })();

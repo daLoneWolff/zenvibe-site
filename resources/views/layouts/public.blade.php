@@ -27,7 +27,13 @@
     <link rel="preload" as="image" href="/assets/kathmandu-team.jpg" fetchpriority="high">
   @endif
   <script>
-    try { document.documentElement.dataset.theme = "light"; } catch {}
+    try {
+      document.documentElement.dataset.theme = "light";
+      var _vzDk = localStorage.getItem("vz_dark_preview");
+      if (_vzDk === "navy" || _vzDk === "obsidian" || _vzDk === "slate") {
+        document.documentElement.setAttribute("data-dark-style", _vzDk);
+      }
+    } catch {}
   </script>
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/assets/theme.css">

@@ -14,6 +14,7 @@
   ];
   $demoHref = str_starts_with($k, 'our-solutions/') ? '#request' : '/contact-us/?topic=demo#enquiry';
   $navMobile = [
+    '' => 'Home',
     'services' => 'Services',
     'our-solutions' => 'Our Solutions',
     'projects' => 'Projects',
@@ -34,6 +35,7 @@
       </a>
 
       <nav id="nav" class="nav-desktop" aria-label="Main">
+        <a class="nav-link text-link {{ $isHome ? 'is-active' : '' }}" href="/">Home</a>
         <div class="branch">
           <button type="button" class="trigger nav-link text-link {{ $current === 'services' ? 'is-active' : '' }}" data-href="/services/" aria-controls="mega-services" aria-expanded="false">Services</button>
           <div class="fly" id="mega-services" hidden>

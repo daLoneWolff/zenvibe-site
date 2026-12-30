@@ -60,6 +60,16 @@ if($('.copyurl'))$('.copyurl').onclick=async e=>{
  try{await navigator.clipboard.writeText(location.href.split('#')[0]);$('.copyurl').textContent='Link copied'}
  catch{window.prompt('Copy the article link',location.href.split('#')[0])}
 }
+all('.share-bar [data-share]').forEach(a=>{
+ const u=encodeURIComponent(location.href.split('#')[0]),t=encodeURIComponent(document.title)
+ const map={
+  facebook:'https://www.facebook.com/sharer/sharer.php?u='+u,
+  x:'https://twitter.com/intent/tweet?url='+u+'&text='+t,
+  linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+u,
+  whatsapp:'https://wa.me/?text='+t+'%20'+u
+ }
+ if(map[a.dataset.share])a.href=map[a.dataset.share]
+})
 if($('#topic')){
  const t=$('#topic'),v=new URLSearchParams(location.search).get('topic')
  if([...t.options].some(o=>o.value===v))t.value=v

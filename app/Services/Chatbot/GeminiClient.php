@@ -34,19 +34,32 @@ class GeminiClient
             urlencode($this->chatModel)
         );
 
-        $response = Http::timeout(30)
-            ->withHeaders(['x-goog-api-key' => $this->apiKey])
-            ->post($url, [
-                'contents' => [
-                    ['parts' => [['text' => $prompt]]],
-                ],
-            ]);
+        $response = $this->postWithRetry($url, [
+            'contents' => [
+                ['parts' => [['text' => $prompt]]],
+            ],
+            'generationConfig' => [
+                'maxOutputTokens' => 2048,
+                'temperature' => 0.45,
+            ],
+        ], 'generate');
 
-        if (!$response->successful()) {
-            throw new RuntimeException(sprintf('Gemini generate failed (HTTP %d).', $response->status()));
+        $parts = data_get($response->json(), 'candidates.0.content.parts', []);
+        if (!is_array($parts)) {
+            return '';
         }
 
-        return trim((string) data_get($response->json(), 'candidates.0.content.parts.0.text', ''));
+        $chunks = [];
+        foreach ($parts as $part) {
+            if (!is_array($part) || !empty($part['thought'])) {
+                continue;
+            }
+            if (isset($part['text']) && is_string($part['text'])) {
+                $chunks[] = $part['text'];
+            }
+        }
+
+        return trim(implode('', $chunks));
     }
 
     /**
@@ -63,20 +76,48 @@ class GeminiClient
             urlencode($this->embeddingModel)
         );
 
-        $response = Http::timeout(30)
-            ->withHeaders(['x-goog-api-key' => $this->apiKey])
-            ->post($url, [
-                'model' => 'models/' . $this->embeddingModel,
-                'content' => [
-                    'parts' => [['text' => $text]],
-                ],
-            ]);
-
-        if (!$response->successful()) {
-            throw new RuntimeException(sprintf('Gemini embed failed (HTTP %d).', $response->status()));
-        }
+        $response = $this->postWithRetry($url, [
+            'model' => 'models/' . $this->embeddingModel,
+            'content' => [
+                'parts' => [['text' => $text]],
+            ],
+        ], 'embed');
 
         $values = data_get($response->json(), 'embedding.values', []);
         return is_array($values) ? array_map('floatval', $values) : [];
+    }
+
+    /**
+     * @param array<string, mixed> $payload
+     */
+    private function postWithRetry(string $url, array $payload, string $operation): \Illuminate\Http\Client\Response
+    {
+        $maxAttempts = 3;
+        $lastStatus = 0;
+
+        for ($attempt = 1; $attempt <= $maxAttempts; $attempt++) {
+            try {
+                $response = Http::timeout(35)
+                    ->withHeaders(['x-goog-api-key' => $this->apiKey])
+                    ->post($url, $payload);
+
+                if ($response->successful()) {
+                    return $response;
+                }
+
+                $lastStatus = $response->status();
+                if (!in_array($lastStatus, [429, 500, 502, 503, 504], true) || $attempt === $maxAttempts) {
+                    throw new RuntimeException(sprintf('Gemini %s failed (HTTP %d).', $operation, $lastStatus));
+                }
+            } catch (\Illuminate\Http\Client\ConnectionException $e) {
+                if ($attempt === $maxAttempts) {
+                    throw new RuntimeException(sprintf('Gemini %s connection failed.', $operation), 0, $e);
+                }
+            }
+
+            usleep($attempt * 450000);
+        }
+
+        throw new RuntimeException(sprintf('Gemini %s failed (HTTP %d).', $operation, $lastStatus));
     }
 }
