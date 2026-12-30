@@ -745,51 +745,43 @@
     });
   }
 
-  // ---- Site-wide Dark Theme Preview Switcher ----
+  // ---- Sticky Top-Right Light / Obsidian Dark Theme Toggle (outside header) ----
   function initDarkThemePreview() {
-    const options = [
-      { id: "", label: "Light", swatch: "#ffffff" },
-      { id: "navy", label: "Midnight Navy", swatch: "#050b16" },
-      { id: "obsidian", label: "Obsidian", swatch: "#09090b" },
-      { id: "slate", label: "Deep Slate", swatch: "#0e1525" },
-    ];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "vz-theme-toggle";
+    btn.innerHTML = `
+      <svg class="vz-ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="vz-ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    `;
 
-    const bar = document.createElement("div");
-    bar.className = "vz-theme-lab";
-    bar.setAttribute("role", "group");
-    bar.setAttribute("aria-label", "Dark theme preview styles");
-
-    function apply(styleId) {
-      if (styleId) {
-        document.documentElement.setAttribute("data-dark-style", styleId);
+    function apply(isDark) {
+      if (isDark) {
+        document.documentElement.setAttribute("data-dark-style", "obsidian");
       } else {
         document.documentElement.removeAttribute("data-dark-style");
       }
+      btn.setAttribute("aria-pressed", String(isDark));
+      btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+      btn.title = isDark ? "Switch to light theme" : "Switch to dark theme";
       try {
-        localStorage.setItem("vz_dark_preview", styleId);
+        localStorage.setItem("vz_dark_preview", isDark ? "obsidian" : "");
       } catch {}
-      bar.querySelectorAll("button").forEach((b) => {
-        b.classList.toggle("is-active", (b.dataset.style || "") === styleId);
-      });
     }
 
-    options.forEach((opt) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.dataset.style = opt.id;
-      btn.innerHTML = `<i style="background:${opt.swatch}"></i>${opt.label}`;
-      btn.addEventListener("click", () => apply(opt.id));
-      bar.appendChild(btn);
+    btn.addEventListener("click", () => {
+      const currentlyDark = document.documentElement.getAttribute("data-dark-style") === "obsidian";
+      apply(!currentlyDark);
     });
 
-    document.body.appendChild(bar);
+    document.body.appendChild(btn);
 
-    let saved = "navy";
+    let isDark = false;
     try {
       const stored = localStorage.getItem("vz_dark_preview");
-      if (stored !== null) saved = stored;
+      isDark = stored === "obsidian" || stored === "navy" || stored === "slate";
     } catch {}
-    apply(saved);
+    apply(isDark);
   }
 
   document.addEventListener("DOMContentLoaded", () => {

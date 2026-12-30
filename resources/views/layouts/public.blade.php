@@ -30,8 +30,8 @@
     try {
       document.documentElement.dataset.theme = "light";
       var _vzDk = localStorage.getItem("vz_dark_preview");
-      if (_vzDk === "navy" || _vzDk === "obsidian" || _vzDk === "slate") {
-        document.documentElement.setAttribute("data-dark-style", _vzDk);
+      if (_vzDk === "obsidian" || _vzDk === "navy" || _vzDk === "slate") {
+        document.documentElement.setAttribute("data-dark-style", "obsidian");
       }
     } catch {}
   </script>
