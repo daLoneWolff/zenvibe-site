@@ -3,12 +3,8 @@
   <div class="vz-wrap">
     <div class="vz-footer-grid">
       <div>
-        <a class="vz-brand" href="/" aria-label="Vibezen Technology, back to top">
-          <img src="/assets/vibezen-logo.png" width="44" height="39" alt="">
-          <span class="vz-brand-name">
-            <span class="vz-brand-main">Vibezen</span>
-            <span class="vz-brand-sub">Technology</span>
-          </span>
+        <a class="vz-brand" href="/" aria-label="Vibezen, back to top">
+          <img class="vz-wordmark" src="/assets/vibezen-wordmark.svg?v={{ filemtime(public_path('assets/vibezen-wordmark.svg')) }}" width="164" height="40" alt="Vibezen">
         </a>
         <p class="vz-footer-blurb">Websites, mobile apps, custom software, and digital marketing built for growing businesses across Nepal.</p>
         <address class="vz-footer-contact">

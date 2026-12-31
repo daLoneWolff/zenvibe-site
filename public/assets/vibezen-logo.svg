@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" width="260" height="180" fill="none" role="img" aria-label="Vibezen Technology logo">
+  <defs>
+    <!-- 1. Left wing lower shaded facet -->
+    <linearGradient id="vz-left-shade" x1="18" y1="22" x2="144" y2="156" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#008AFF"/>
+      <stop offset="44%" stop-color="#005EFF"/>
+      <stop offset="80%" stop-color="#0138FF"/>
+      <stop offset="100%" stop-color="#001DE6"/>
+    </linearGradient>
+
+    <!-- 2. Main front V surface & upper left wing -->
+    <linearGradient id="vz-front" x1="16" y1="14" x2="158" y2="162" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14DCFA"/>
+      <stop offset="28%" stop-color="#0EC0FE"/>
+      <stop offset="56%" stop-color="#0A93FF"/>
+      <stop offset="80%" stop-color="#0666FF"/>
+      <stop offset="100%" stop-color="#003EFF"/>
+    </linearGradient>
+
+    <!-- 3. Right outer flank (from top-right tip to bottom tip) -->
+    <linearGradient id="vz-right-flank" x1="246" y1="14" x2="152" y2="162" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0694FF"/>
+      <stop offset="32%" stop-color="#057CFF"/>
+      <stop offset="68%" stop-color="#0560FE"/>
+      <stop offset="100%" stop-color="#003EFF"/>
+    </linearGradient>
+
+    <!-- 4. Right inner curl recessed wall (deep royal blue turning brighter cyan-blue toward right curve) -->
+    <linearGradient id="vz-curl-inner" x1="164" y1="36" x2="214" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#002CF2"/>
+      <stop offset="46%" stop-color="#0246FF"/>
+      <stop offset="82%" stop-color="#0679FF"/>
+      <stop offset="100%" stop-color="#0E9CFF"/>
+    </linearGradient>
+
+    <!-- 5. Right top curling crest -->
+    <linearGradient id="vz-right-crest" x1="158" y1="38" x2="248" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#028CFA"/>
+      <stop offset="34%" stop-color="#2EE2FF"/>
+      <stop offset="66%" stop-color="#10B8FE"/>
+      <stop offset="100%" stop-color="#0594FE"/>
+    </linearGradient>
+
+    <!-- 6. Luminous cyan crease highlight along left wing diagonal ridge -->
+    <linearGradient id="vz-crease" x1="12" y1="16" x2="144" y2="142" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2CE0FF" stop-opacity="0.1"/>
+      <stop offset="28%" stop-color="#35DEFF" stop-opacity="0.72"/>
+      <stop offset="58%" stop-color="#6AF2FF" stop-opacity="0.98"/>
+      <stop offset="82%" stop-color="#28C8FF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#0052FF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 7. Luminous cyan rim highlight along right loop lower & outer lip -->
+    <linearGradient id="vz-rim" x1="158" y1="80" x2="214" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#28C8FF" stop-opacity="0.08"/>
+      <stop offset="38%" stop-color="#68F2FF" stop-opacity="0.95"/>
+      <stop offset="74%" stop-color="#3CE4FF" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#14B8FF" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Left wing lower shaded facet (softened shoulder bend + tapered tip) -->
+  <path d="M 8.5 14.3 L 61 69.5 C 66 74.8 72 78.8 80 83.2 C 106 97.5 127 111 138 128 C 144 138 146 151 145.5 166 C 144 126 134 94 114 74 C 86 46 46 26.5 8.5 14.3 Z" fill="url(#vz-left-shade)"/>
+
+  <!-- 2. Right inner curl recessed wall (tucked cleanly inside right edge; leaves white tear-drop transparent) -->
+  <path d="M 153.5 49.5 C 166 32.5 182 22.0 198 22.5 C 205 22.8 210 25.2 213.5 29.8 C 219 38.5 218.5 55.5 208.5 69.5 C 199.5 82.0 185 88.8 170 86.8 C 163.5 85.8 159 82.2 156 77.2 C 159.5 80.5 164 82.2 169 80.5 C 180 76.5 190.5 62.5 192.5 50.0 C 193.5 44.5 191.5 40.2 187 39.0 C 178 36.8 166 41.5 153.5 49.5 Z" fill="url(#vz-curl-inner)"/>
+
+  <!-- 3. Right outer swept flank (from top-right tip cleanly down to bottom needle tip) -->
+  <path d="M 250 12.6 C 228 45.5 190 102 145.5 166 L 146 140 C 152 117 166 96 186 87.0 C 200 82.0 212 69.5 215.5 51.5 C 217 42.5 216 34.5 213.5 29.8 L 250 12.6 Z" fill="url(#vz-right-flank)"/>
+
+  <!-- 4. Main front face: bright cyan left wing sweeping down into central V stem and curving around loop base -->
+  <path d="M 8.5 14.3 C 46 13.2 88 16.5 113 28.5 C 130 37 143 57 156 77.2 C 163 85.5 177.5 89.2 192.5 85.5 C 197.5 84.2 202 81.5 206 77.8 C 188 103 168 134.5 145.5 166 C 144 126 134 94 114 74 C 86 46 46 26.5 8.5 14.3 Z" fill="url(#vz-front)"/>
+
+  <!-- 5. Right top curling crest -->
+  <path d="M 250 12.6 C 231 9.4 208 7.6 192 9.4 C 173 11.6 161 28.0 153.5 49.5 C 166 32.5 182 22.0 198 22.5 C 205 22.8 210 25.2 213.5 29.8 L 250 12.6 Z" fill="url(#vz-right-crest)"/>
+
+  <!-- 6. Luminous cyan crease highlight along left wing diagonal ridge -->
+  <path d="M 10 15 C 47 27 86 46.5 114 74 C 131 91 140 116 144 142" stroke="url(#vz-crease)" stroke-width="1.9" stroke-linecap="round"/>
+
+  <!-- 7. Luminous cyan rim highlight along right loop lower & outer lip -->
+  <path d="M 157.5 78.5 C 168 87.5 187.5 89.0 202 78.5 C 213.5 68.5 219 48.0 213.5 30.2" stroke="url(#vz-rim)" stroke-width="1.75" stroke-linecap="round"/>
+
+  <!-- 8. Crisp upper-inner crest bevel highlight -->
+  <path d="M 155 47 C 167 31.5 182 22.5 198 22.7 C 205 23.0 210 25.4 213.5 29.8" stroke="#7AF4FF" stroke-opacity="0.65" stroke-width="1.15" stroke-linecap="round"/>
+</svg>

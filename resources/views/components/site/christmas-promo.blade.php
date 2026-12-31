@@ -1,4 +1,4 @@
-<button type="button" aria-label="Open the Christmas offer" aria-haspopup="dialog" class="vz-promo-launcher" data-promo-open>
+<button type="button" aria-label="Open the Happy New Year 2027 offer" aria-haspopup="dialog" class="vz-promo-launcher" data-promo-open>
   <span class="vz-promo-launcher-inner">
     <svg viewBox="0 0 24 24" aria-hidden="true" class="vz-promo-gift-svg">
       <ellipse cx="7.9" cy="4.6" rx="4.3" ry="2.6" transform="rotate(-26 7.9 4.6)" fill="#f4c34f" />

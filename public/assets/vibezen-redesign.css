@@ -199,8 +199,8 @@ main#content > :where(section, div) + :where(section, div) { margin-top: -1px; }
   position: absolute;
   inset: 0 0 auto 0;
   height: var(--nav-h);
-  background: linear-gradient(to bottom, rgba(11, 29, 63, 0.62), transparent);
-  opacity: 1;
+  background: none;
+  opacity: 0;
 }
 .vz-header.is-ready .header-overlay { transition: opacity 0.45s var(--ease-out-soft); }
 .vz-header.is-compact .header-overlay { opacity: 0; }
@@ -272,8 +272,15 @@ main#content > :where(section, div) + :where(section, div) { margin-top: -1px; }
   flex: none;
   object-fit: contain;
 }
+.vz-brand img.vz-wordmark {
+  margin-left: -2px;
+  width: auto;
+  height: 2.15rem;
+  max-width: none;
+}
 @media (min-width: 640px) {
   .vz-brand img { width: 3.6rem; height: 2.5rem; }
+  .vz-brand img.vz-wordmark { width: auto; height: 2.45rem; }
 }
 .vz-brand-name {
   display: flex;
@@ -813,6 +820,9 @@ main#content > :where(section, div) + :where(section, div) { margin-top: -1px; }
   font-size: inherit;
 }
 .vz-footer .vz-brand { color: var(--white); }
+html[data-dark-style] .vz-footer .vz-brand img.vz-wordmark {
+  filter: brightness(0) invert(1);
+}
 .vz-footer-blurb {
   margin: 1rem 0 0;
   max-width: 24rem;
@@ -3817,6 +3827,10 @@ body {
     width: 2.65rem;
     height: 2rem;
   }
+  .vz-brand img.vz-wordmark {
+    width: auto;
+    height: 1.95rem;
+  }
   .vz-brand-main { font-size: 0.98rem; }
   .vz-brand-sub { font-size: 9.5px; }
 }
@@ -3875,11 +3889,13 @@ body.is-home .journeyTop {
   }
   body.is-home .hero .actions {
     margin-top: 1.75rem;
-    gap: 0.75rem;
+    flex-wrap: nowrap;
+    gap: 0.65rem;
   }
   body.is-home .hero .actions .btn {
-    padding: 0.7rem 1.35rem;
-    font-size: 0.95rem;
+    padding: 0.7rem 1.25rem;
+    font-size: 0.92rem;
+    white-space: nowrap;
   }
 
   /* Quick links bar — mobile 2-up looping swipe carousel */
@@ -4029,9 +4045,32 @@ body.is-home .journeyTop {
   }
 }
 
+@media (max-width: 639px) {
+  .vz-footer .vz-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+  }
+  .vz-footer .vz-footer-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+  .vz-footer .vz-footer-grid > nav.vz-footer-col:last-child {
+    display: none !important;
+  }
+}
+
 @media (max-width: 420px) {
+  body.is-home .hero .actions {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
   body.is-home .hero .actions .btn {
-    width: 100%;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    min-height: 2.9rem;
+    padding: 0.62rem 0.85rem;
+    font-size: 0.84rem;
+    white-space: nowrap;
   }
   body.is-home .vzIntro > div {
     display: flex;
@@ -5765,6 +5804,7 @@ body:not(.is-home) .inquiry {
   align-items: center;
 }
 body:not(.is-home) .inquiry form#enquiry {
+  scroll-margin-top: calc(var(--nav-h) + 3.5rem) !important;
   border-radius: 1.5rem;
   border: 1px solid rgba(12, 25, 52, 0.14);
   background: var(--white);
@@ -6214,7 +6254,7 @@ body.is-home .hp-item svg {
 }
 
 /* ==========================================================================
-   CHRISTMAS STICKY GIFT TAG & PROMOTIONAL MODAL (ported from laravel-blade)
+   HAPPY NEW YEAR 2027 STICKY BADGE & PROMOTIONAL MODAL
    ========================================================================== */
 .vz-promo-launcher {
   position: fixed;
@@ -6229,7 +6269,7 @@ body.is-home .hp-item svg {
   background: transparent;
   padding: 0;
   cursor: pointer;
-  filter: drop-shadow(0 10px 22px rgba(5, 11, 22, 0.32));
+  filter: drop-shadow(0 10px 22px rgba(5, 11, 22, 0.42));
   transition: transform 0.22s var(--ease-out-soft);
 }
 .vz-promo-launcher:hover {
@@ -6267,10 +6307,14 @@ body.is-home .hp-item svg {
   22% { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)) scale(1); opacity: 1; }
   34%, 100% { transform: translate3d(var(--dx), calc(var(--dy) + 16px), 0) rotate(var(--rot)) scale(1); opacity: 0; }
 }
-@keyframes promo-snowfall {
-  0% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(12px, 340px, 0); }
-  100% { transform: translate3d(-4px, 700px, 0); }
+@keyframes promo-ribbon-fall {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(16px, 340px, 0) rotate(210deg); }
+  100% { transform: translate3d(-8px, 700px, 0) rotate(420deg); }
+}
+@keyframes promo-fw-pulse {
+  0%, 100% { opacity: 0.78; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
 }
 @keyframes promo-fade {
   from { opacity: 0; }
@@ -6294,20 +6338,26 @@ body.is-home .hp-item svg {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(5, 11, 22, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(4, 8, 20, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   animation: promo-fade 0.3s ease both;
 }
 .vz-promo-dialog {
   position: relative;
   width: 100%;
-  max-width: 54rem;
+  max-width: 55rem;
   overflow: hidden;
   border-radius: 1.75rem;
-  background: linear-gradient(155deg, #c81723 0%, #ad101b 48%, #7f0a13 100%);
+  border: 1px solid rgba(255, 216, 122, 0.3);
+  background:
+    radial-gradient(circle at 82% 24%, rgba(255, 216, 122, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 18% 88%, rgba(93, 232, 209, 0.14) 0%, transparent 48%),
+    linear-gradient(148deg, #0b132b 0%, #13204a 48%, #070b1a 100%);
   color: var(--white);
-  box-shadow: 0 40px 90px -28px rgba(5, 11, 22, 0.85);
+  box-shadow:
+    0 40px 90px -24px rgba(3, 6, 18, 0.9),
+    inset 0 1px 0 rgba(255, 240, 194, 0.2);
   outline: none;
   animation: promo-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -6315,19 +6365,30 @@ body.is-home .hp-item svg {
   pointer-events: none;
   position: absolute;
   top: -6rem;
-  left: 50%;
-  width: 36rem;
+  left: 55%;
+  width: 34rem;
   height: 14rem;
   transform: translateX(-50%);
   border-radius: 9999px;
-  background: rgba(255, 176, 46, 0.22);
-  filter: blur(48px);
+  background: rgba(255, 214, 112, 0.2);
+  filter: blur(52px);
+}
+.vz-promo-glow-mint {
+  pointer-events: none;
+  position: absolute;
+  bottom: -5rem;
+  left: 16%;
+  width: 24rem;
+  height: 12rem;
+  border-radius: 9999px;
+  background: rgba(93, 232, 209, 0.14);
+  filter: blur(54px);
 }
 .vz-promo-lights {
   pointer-events: none;
   position: absolute;
-  top: -0.25rem;
-  width: 14rem;
+  top: -0.15rem;
+  width: 13.5rem;
 }
 .vz-promo-lights-left { left: 0; }
 .vz-promo-lights-right { right: 0; transform: scaleX(-1); }
@@ -6339,47 +6400,45 @@ body.is-home .hp-item svg {
 .vz-promo-snow-layer {
   overflow: hidden;
 }
-.promo-snow {
+.promo-stardust {
   background-image:
-    radial-gradient(circle at 8% 18%, rgba(255, 255, 255, 0.8) 0 1.4px, transparent 2.1px),
-    radial-gradient(circle at 22% 64%, rgba(255, 255, 255, 0.45) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 37% 12%, rgba(255, 255, 255, 0.6) 0 1.2px, transparent 1.9px),
-    radial-gradient(circle at 51% 42%, rgba(255, 255, 255, 0.4) 0 1px, transparent 1.6px),
-    radial-gradient(circle at 66% 8%, rgba(255, 255, 255, 0.7) 0 1.5px, transparent 2.2px),
-    radial-gradient(circle at 78% 56%, rgba(255, 255, 255, 0.55) 0 1.1px, transparent 1.8px),
-    radial-gradient(circle at 91% 22%, rgba(255, 255, 255, 0.65) 0 1.3px, transparent 2px),
-    radial-gradient(circle at 14% 84%, rgba(255, 255, 255, 0.5) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 72% 86%, rgba(255, 255, 255, 0.55) 0 1.2px, transparent 1.9px);
+    radial-gradient(circle at 10% 20%, rgba(255, 230, 158, 0.78) 0 1.4px, transparent 2.2px),
+    radial-gradient(circle at 24% 68%, rgba(93, 232, 209, 0.55) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 39% 14%, rgba(255, 255, 255, 0.65) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 52% 44%, rgba(255, 216, 122, 0.5) 0 1.1px, transparent 1.8px),
+    radial-gradient(circle at 67% 10%, rgba(255, 240, 194, 0.75) 0 1.5px, transparent 2.3px),
+    radial-gradient(circle at 79% 58%, rgba(93, 232, 209, 0.6) 0 1.2px, transparent 1.9px),
+    radial-gradient(circle at 92% 24%, rgba(255, 216, 122, 0.7) 0 1.3px, transparent 2.1px),
+    radial-gradient(circle at 15% 86%, rgba(255, 255, 255, 0.5) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 73% 88%, rgba(255, 216, 122, 0.6) 0 1.2px, transparent 2px);
 }
-.promo-flake {
+.promo-ribbon {
   position: absolute;
   top: -1.5rem;
-  border-radius: 9999px;
-  background: #fff;
-  animation-name: promo-snowfall;
+  border-radius: 1.5px;
+  animation-name: promo-ribbon-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
-.vz-promo-tree {
+.vz-promo-ny-art {
   pointer-events: none;
   position: absolute;
-  right: -1rem;
-  bottom: -2rem;
-  width: 18rem;
-  opacity: 0.95;
+  right: 1rem;
+  bottom: 0.75rem;
+  width: 21rem;
+  opacity: 0.96;
 }
-.vz-promo-gifts {
-  pointer-events: none;
-  position: absolute;
-  right: 0.25rem;
-  bottom: 0.25rem;
-  width: 16rem;
-  opacity: 0.95;
-}
-.vz-promo-tree svg,
-.vz-promo-gifts svg {
+.vz-promo-ny-art svg {
   width: 100%;
   display: block;
+}
+.vz-ny-fw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: promo-fw-pulse 3.6s ease-in-out infinite;
+}
+.vz-ny-fw-2 {
+  animation-delay: -1.8s;
 }
 .vz-promo-close {
   position: absolute;
@@ -6390,16 +6449,17 @@ body.is-home .hp-item svg {
   width: 2.35rem;
   height: 2.35rem;
   place-items: center;
-  border: 0;
+  border: 1px solid rgba(255, 216, 122, 0.35);
   border-radius: 9999px;
-  background: var(--white);
-  color: #a30f17;
+  background: rgba(11, 19, 43, 0.82);
+  color: #ffe8a3;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(5, 11, 22, 0.25);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 4px 14px rgba(3, 6, 18, 0.38);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .vz-promo-close:hover {
-  background: #ffe3a3;
+  background: #ffd87a;
+  color: #0b132b;
   transform: scale(1.06);
 }
 .vz-promo-close svg {
@@ -6414,9 +6474,9 @@ body.is-home .hp-item svg {
 .vz-promo-eyebrow {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.55rem);
-  line-height: 1.05;
-  color: #ffe6bd !important;
+  font-size: clamp(1.65rem, 1.2rem + 1.45vw, 2.45rem);
+  line-height: 1.08;
+  color: #ffd87a !important;
   margin: 0;
 }
 .vz-promo-title {
@@ -6431,13 +6491,13 @@ body.is-home .hp-item svg {
 }
 .vz-promo-copy {
   margin: 1rem 0 0;
-  max-width: 32rem;
+  max-width: 31rem;
   font-size: 1.02rem;
-  color: rgba(255, 255, 255, 0.9) !important;
+  color: rgba(236, 243, 255, 0.88) !important;
 }
 .vz-promo-offers {
   margin-top: 1.15rem;
-  max-width: 31rem;
+  max-width: 30rem;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -6448,18 +6508,18 @@ body.is-home .hp-item svg {
   gap: 0.75rem;
   padding: 0.85rem 1rem;
   border-radius: 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(255, 216, 122, 0.24);
   background: rgba(255, 255, 255, 0.04);
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 .vz-promo-option:hover {
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 216, 122, 0.52);
+  background: rgba(255, 216, 122, 0.08);
 }
 .vz-promo-option.is-selected {
-  border-color: rgba(255, 255, 255, 0.72);
-  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffd87a;
+  background: rgba(255, 216, 122, 0.14);
 }
 .vz-promo-option input {
   position: absolute;
@@ -6476,14 +6536,14 @@ body.is-home .hp-item svg {
   flex-shrink: 0;
   place-items: center;
   border-radius: 9999px;
-  border: 2px solid rgba(255, 255, 255, 0.72);
+  border: 2px solid rgba(255, 216, 122, 0.72);
   color: transparent;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .vz-promo-option.is-selected .vz-promo-radio {
-  border-color: var(--white);
-  background: var(--white);
-  color: #c71622;
+  border-color: #ffd87a;
+  background: #ffd87a;
+  color: #0b132b;
 }
 .vz-promo-radio svg {
   width: 0.78rem;
@@ -6508,17 +6568,18 @@ body.is-home .hp-item svg {
   justify-content: center;
   gap: 0.6rem;
   border-radius: 9999px;
-  background: #ffd27a;
-  color: #6a1115 !important;
+  background: linear-gradient(135deg, #ffe7a0 0%, #f6c453 100%);
+  color: #0b132b !important;
   padding: 0.75rem 1.55rem;
   font-size: 1rem;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 10px 26px -8px rgba(246, 196, 83, 0.55);
+  transition: filter 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }
 .vz-promo-cta:hover {
-  background: var(--white);
-  color: #6a1115 !important;
+  background: #ffffff;
+  color: #0b132b !important;
   transform: translateY(-1px);
 }
 .vz-promo-cta svg {
@@ -6531,17 +6592,17 @@ body.is-home .hp-item svg {
   padding: 0 0.5rem;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(236, 243, 255, 0.82);
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.4);
+  text-decoration-color: rgba(255, 216, 122, 0.45);
   text-underline-offset: 4px;
   cursor: pointer;
   transition: color 0.2s ease;
 }
 .vz-promo-later:hover {
-  color: var(--white);
+  color: #ffd87a;
 }
 
 @media (max-width: 720px) {
@@ -6555,15 +6616,18 @@ body.is-home .hp-item svg {
     width: 3rem;
     height: 3rem;
   }
+  .vz-promo-ny-art {
+    width: 16rem;
+    opacity: 0.24;
+  }
 }
 @media (max-width: 640px) {
   .vz-promo-lights {
     width: 10rem;
   }
-  .vz-promo-tree,
-  .vz-promo-gifts {
-    width: 12rem;
-    opacity: 0.24;
+  .vz-promo-ny-art {
+    width: 13.5rem;
+    opacity: 0.18;
   }
   .vz-promo-cta {
     width: 100%;
@@ -7812,17 +7876,27 @@ html[data-dark-style] body.is-home .vzBio,
 html[data-dark-style] body.is-home .folioCopy span,
 html[data-dark-style] body.is-home .tryPrice,
 html[data-dark-style] body.is-home .tryLinks a:not(.btn),
-html[data-dark-style] body.is-home .readStory span,
-html[data-dark-style] body.is-home .ask > div:first-child .more {
+html[data-dark-style] body.is-home .readStory span {
   color: var(--mint) !important;
 }
-html[data-dark-style] body.is-home main#content .more {
-  background: var(--dk-surface) !important;
-  border-color: var(--dk-border) !important;
-  color: var(--dk-text) !important;
+html[data-dark-style] body.is-home main#content .more,
+html[data-dark-style] body:not(.is-home) main#content .heading .more {
+  background: var(--cobalt) !important;
+  border-color: var(--cobalt) !important;
+  color: var(--white) !important;
 }
-html[data-dark-style] body.is-home main#content .more:hover {
-  border-color: var(--mint) !important;
+html[data-dark-style] body.is-home main#content .more:hover,
+html[data-dark-style] body:not(.is-home) main#content .heading .more:hover {
+  background: var(--cobalt-deep) !important;
+  border-color: var(--cobalt-deep) !important;
+  color: var(--white) !important;
+}
+html[data-dark-style] body:not(.is-home) .offers .inner .more,
+html[data-dark-style] body:not(.is-home) .sample .pair .more,
+html[data-dark-style] body:not(.is-home) .sv .deliver .more,
+html[data-dark-style] body:not(.is-home) .sv .steps .more {
+  background: transparent !important;
+  border: 0 !important;
   color: var(--mint) !important;
 }
 
@@ -7951,6 +8025,12 @@ html[data-dark-style] body.is-home .ask details {
 html[data-dark-style] body.is-home .ask details[open] {
   border-color: var(--dk-accent) !important;
 }
+html[data-dark-style] body.is-home .homefaq summary:after {
+  border-color: var(--dk-muted) !important;
+}
+html[data-dark-style] body.is-home .homefaq details[open] summary:after {
+  border-color: var(--mint) !important;
+}
 
 /* Homepage Blog section */
 html[data-dark-style] body.is-home .readStory {
@@ -8001,6 +8081,57 @@ html[data-dark-style] .vzChoices button {
 }
 html[data-dark-style] .vzHuman {
   color: var(--mint) !important;
+}
+
+/* Light-theme Footer (smooth top-light to bottom-darker gradient matching Light Mode) */
+html:not([data-dark-style]) .vz-footer {
+  background: linear-gradient(180deg, #f6faff 0%, #d8e7ff 48%, #a9c7fb 82%, #8cb3f5 100%) !important;
+  color: var(--navy) !important;
+  border-top: 1px solid rgba(12, 25, 52, 0.08) !important;
+}
+html:not([data-dark-style]) .vz-footer .vz-footer-grid {
+  border-top: 0;
+}
+html:not([data-dark-style]) .vz-footer .vz-brand {
+  color: var(--navy) !important;
+}
+html:not([data-dark-style]) .vz-footer .vz-footer-blurb {
+  color: rgba(12, 25, 52, 0.72) !important;
+}
+html:not([data-dark-style]) .vz-footer .vz-footer-nav-label {
+  color: var(--cobalt) !important;
+}
+html:not([data-dark-style]) .vz-footer .vz-footer-links a,
+html:not([data-dark-style]) .vz-footer .vz-contact-link {
+  color: rgba(12, 25, 52, 0.84) !important;
+}
+html:not([data-dark-style]) .vz-footer .vz-footer-links a:hover,
+html:not([data-dark-style]) .vz-footer .vz-contact-link:hover {
+  color: var(--cobalt) !important;
+}
+html:not([data-dark-style]) .vz-footer .vz-footer-socials a {
+  background: #ffffff;
+  border-color: rgba(12, 25, 52, 0.14);
+  color: var(--navy) !important;
+  box-shadow: 0 2px 8px rgba(12, 25, 52, 0.06);
+}
+html:not([data-dark-style]) .vz-footer .vz-footer-socials a:hover {
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: #ffffff !important;
+}
+html:not([data-dark-style]) .vz-footer .type-wordmark {
+  color: var(--navy) !important;
+}
+html:not([data-dark-style]) .vz-footer .vz-footer-copy {
+  border-top-color: rgba(12, 25, 52, 0.1);
+  color: rgba(12, 25, 52, 0.64) !important;
+}
+html:not([data-dark-style]) .vz-footer .vz-footer-legal a {
+  color: rgba(12, 25, 52, 0.72) !important;
+}
+html:not([data-dark-style]) .vz-footer .vz-footer-legal a:hover {
+  color: var(--cobalt) !important;
 }
 
 /* Footer in dark themes (all pages) */
@@ -8111,15 +8242,7 @@ html[data-dark-style] body:not(.is-home) .mapindex a,
 html[data-dark-style] body:not(.is-home) .lawbody aside a {
   color: var(--mint) !important;
 }
-html[data-dark-style] body:not(.is-home) main#content .more {
-  background: var(--dk-surface) !important;
-  border-color: var(--dk-border) !important;
-  color: var(--dk-text) !important;
-}
-html[data-dark-style] body:not(.is-home) main#content .more:hover {
-  border-color: var(--mint) !important;
-  color: var(--mint) !important;
-}
+
 
 /* Inner page cards, widgets, tiles, pricing, forms */
 html[data-dark-style] body:not(.is-home) .tile,
@@ -8249,8 +8372,16 @@ html[data-dark-style] body:not(.is-home) .tile:hover,
 html[data-dark-style] body:not(.is-home) .deliver:hover,
 html[data-dark-style] body:not(.is-home) .box:hover,
 html[data-dark-style] body:not(.is-home) .folio:hover,
-html[data-dark-style] body:not(.is-home) .postcard:hover {
-  border-color: var(--dk-border-strong) !important;
+html[data-dark-style] body:not(.is-home) .postcard:hover,
+html[data-dark-style] body:not(.is-home) .sample:hover,
+html[data-dark-style] body:not(.is-home) .offer:hover,
+html[data-dark-style] body:not(.is-home) .px .pxCards > div:hover,
+html[data-dark-style] body:not(.is-home) .px .pxPrice:hover,
+html[data-dark-style] body:not(.is-home) .px #request form:hover,
+html[data-dark-style] body:not(.is-home) .sv .hostingplans .plan:hover,
+html[data-dark-style] body:not(.is-home) .sv .svserver:hover {
+  border-color: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28), var(--dk-shadow) !important;
   background: var(--dk-surface-2) !important;
 }
 
@@ -8407,6 +8538,15 @@ html[data-dark-style] body:not(.is-home) .railbox .catlink span {
   background-color: var(--dk-accent-soft) !important;
   color: var(--mint) !important;
 }
+html[data-dark-style] body:not(.is-home) .sv .hostingplans #period.svtabs button,
+html[data-dark-style] body:not(.is-home) .px .pxPrice .pxTabs button {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+html[data-dark-style] body:not(.is-home) .sv .hostingplans #period.svtabs button:hover,
+html[data-dark-style] body:not(.is-home) .px .pxPrice .pxTabs button:hover {
+  color: var(--white) !important;
+}
 html[data-dark-style] body:not(.is-home) .sv .hostingplans #period.svtabs button[aria-pressed="true"],
 html[data-dark-style] body:not(.is-home) .px .pxPrice .pxTabs button[aria-pressed="true"] {
   background: var(--cobalt) !important;
@@ -8443,8 +8583,13 @@ html[data-dark-style] body:not(.is-home) textarea:focus {
 }
 .vz-theme-toggle:hover {
   transform: translateY(-2px) scale(1.04);
-  border-color: var(--cobalt);
-  color: var(--cobalt);
+  border-color: rgba(12, 25, 52, 0.26);
+  color: var(--navy);
+}
+.vz-theme-toggle:focus,
+.vz-theme-toggle:focus-visible,
+.vz-theme-toggle:active {
+  outline: none !important;
 }
 .vz-theme-toggle svg {
   width: 1.2rem;
@@ -8483,6 +8628,169 @@ html[data-dark-style] .vz-theme-toggle .vz-ic-sun {
   body.is-home #blog .heading a.more {
     display: none !important;
   }
+}
+
+/* Custom Rounded Select Dropdowns (.vz-select) — Light & Obsidian Dark */
+.vz-select {
+  position: relative;
+  width: 100%;
+  margin-top: 0.45rem;
+}
+.vz-native-select {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+.vz-select-btn {
+  width: 100%;
+  min-height: 3.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 1rem;
+  border-radius: 0.85rem;
+  border: 1.5px solid rgba(12, 25, 52, 0.14);
+  background: var(--tint);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.vz-select-btn:hover {
+  border-color: rgba(27, 72, 211, 0.35);
+}
+.vz-select.is-open .vz-select-btn,
+.vz-select-btn:focus-visible {
+  border-color: var(--cobalt);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(27, 72, 211, 0.12);
+  outline: none;
+}
+.vz-select-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vz-select-arrow {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  color: rgba(12, 25, 52, 0.58);
+  transition: transform 0.22s ease, color 0.2s ease;
+}
+.vz-select-arrow svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.vz-select.is-open .vz-select-arrow {
+  transform: rotate(180deg);
+  color: var(--cobalt);
+}
+.vz-select-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.45rem);
+  z-index: 80;
+  max-height: 16.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.42rem;
+  border-radius: 1.15rem;
+  border: 1px solid rgba(12, 25, 52, 0.14);
+  background: var(--white);
+  box-shadow:
+    0 4px 12px rgba(12, 25, 52, 0.08),
+    0 20px 44px -12px rgba(12, 25, 52, 0.22);
+  display: grid;
+  gap: 0.15rem;
+}
+.vz-select.is-up .vz-select-menu {
+  top: auto;
+  bottom: calc(100% + 0.45rem);
+}
+.vz-select-menu[hidden] {
+  display: none !important;
+}
+.vz-select-opt {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 500;
+  text-align: left;
+  padding: 0.62rem 0.85rem;
+  border-radius: 0.7rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.vz-select-opt:hover {
+  background: var(--tint);
+  color: var(--cobalt);
+}
+.vz-select-opt.is-selected {
+  background: var(--cobalt);
+  color: var(--white);
+  font-weight: 600;
+}
+.vz-select-opt.is-selected::after {
+  content: "✓";
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+/* Dark theme overrides for custom select dropdowns */
+html[data-dark-style] .vz-select-btn {
+  background: var(--dk-inset) !important;
+  border-color: var(--dk-border) !important;
+  color: var(--dk-text) !important;
+}
+html[data-dark-style] .vz-select.is-open .vz-select-btn,
+html[data-dark-style] .vz-select-btn:focus-visible {
+  background: var(--dk-surface-2) !important;
+  border-color: var(--dk-accent) !important;
+  box-shadow: 0 0 0 4px rgba(91, 140, 255, 0.2) !important;
+}
+html[data-dark-style] .vz-select-arrow {
+  color: var(--dk-muted) !important;
+}
+html[data-dark-style] .vz-select.is-open .vz-select-arrow {
+  color: var(--mint) !important;
+}
+html[data-dark-style] .vz-select-menu {
+  background: var(--dk-surface) !important;
+  border-color: var(--dk-border-strong) !important;
+  box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.78) !important;
+}
+html[data-dark-style] .vz-select-opt {
+  color: var(--dk-text) !important;
+}
+html[data-dark-style] .vz-select-opt:hover {
+  background: var(--dk-surface-2) !important;
+  color: var(--mint) !important;
+}
+html[data-dark-style] .vz-select-opt.is-selected {
+  background: var(--cobalt) !important;
+  color: var(--white) !important;
 }
 
 /* Reduced motion */

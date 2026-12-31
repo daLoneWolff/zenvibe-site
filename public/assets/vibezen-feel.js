@@ -501,7 +501,7 @@
     });
   }
 
-  // ---- Christmas Sticky Gift Tag & Promotional Modal (ported from laravel-blade) ----
+  // ---- Happy New Year 2027 Sticky Badge & Promotional Modal ----
   function initChristmasPromo() {
     const root = document.getElementById("christmas-promo-root");
     const launcher = document.querySelector("[data-promo-open]");
@@ -512,27 +512,27 @@
         id: "landing",
         label: "A landing page redesign for your local business.",
         message:
-          "Hi Vibezen! Merry Christmas 🎄 I'd like to claim the free landing page redesign for my local business.",
+          "Hi Vibezen! Happy New Year 2027 🎉 I'd like to claim the free landing page redesign for my local business.",
       },
       {
         id: "consult",
         label: "A consultation for your app or software idea.",
         message:
-          "Hi Vibezen! Merry Christmas 🎄 I'd like to book a free consultation for my app or software idea.",
+          "Hi Vibezen! Happy New Year 2027 🎉 I'd like to book a free consultation for my app or software idea.",
       },
     ];
 
     const confettiPieces = [
-      { dx: -38, dy: -44, rot: -150, color: "#ffd27a", size: 6, round: false, delay: 0 },
-      { dx: -22, dy: -60, rot: 130, color: "#5de8d1", size: 5, round: true, delay: 0.04 },
-      { dx: -8, dy: -52, rot: -90, color: "#f7f4ec", size: 7, round: false, delay: 0.08 },
-      { dx: 8, dy: -58, rot: 140, color: "#ffd27a", size: 5, round: true, delay: 0.02 },
-      { dx: 24, dy: -46, rot: 160, color: "#ff6b6b", size: 6, round: false, delay: 0.1 },
-      { dx: 38, dy: -56, rot: -120, color: "#5de8d1", size: 7, round: false, delay: 0.06 },
-      { dx: -30, dy: -34, rot: -170, color: "#ff6b6b", size: 4, round: true, delay: 0.14 },
-      { dx: 14, dy: -38, rot: 110, color: "#f7f4ec", size: 4, round: true, delay: 0.16 },
-      { dx: -14, dy: -66, rot: 150, color: "#ff6b6b", size: 5, round: false, delay: 0.03 },
-      { dx: 32, dy: -70, rot: -140, color: "#5de8d1", size: 4, round: true, delay: 0.12 },
+      { dx: -38, dy: -46, rot: -150, color: "#ffd87a", size: 6, round: false, delay: 0 },
+      { dx: -22, dy: -62, rot: 130, color: "#5de8d1", size: 5, round: true, delay: 0.04 },
+      { dx: -8, dy: -54, rot: -90, color: "#fff4d2", size: 7, round: false, delay: 0.08 },
+      { dx: 8, dy: -60, rot: 140, color: "#f6c95e", size: 5, round: true, delay: 0.02 },
+      { dx: 24, dy: -48, rot: 160, color: "#7aa2ff", size: 6, round: false, delay: 0.1 },
+      { dx: 38, dy: -58, rot: -120, color: "#5de8d1", size: 7, round: false, delay: 0.06 },
+      { dx: -30, dy: -36, rot: -170, color: "#f6c95e", size: 4, round: true, delay: 0.14 },
+      { dx: 14, dy: -40, rot: 110, color: "#fff4d2", size: 4, round: true, delay: 0.16 },
+      { dx: -14, dy: -68, rot: 150, color: "#7aa2ff", size: 5, round: false, delay: 0.03 },
+      { dx: 32, dy: -70, rot: -140, color: "#ffd87a", size: 4, round: true, delay: 0.12 },
     ];
 
     const confettiHost = launcher.querySelector("[data-promo-confetti]");
@@ -556,11 +556,35 @@
         "'": "&#39;",
       }[m]));
 
-    const snowHtml =
-      '<span class="promo-flake" style="left:4%;width:5px;height:5px;opacity:0.7;animation-duration:11s;animation-delay:-4s"></span><span class="promo-flake" style="left:8%;width:3px;height:3px;opacity:0.5;animation-duration:8s;animation-delay:-1s"></span><span class="promo-flake" style="left:12%;width:4px;height:4px;opacity:0.6;animation-duration:13s;animation-delay:-7s"></span><span class="promo-flake" style="left:16%;width:6px;height:6px;opacity:0.8;animation-duration:10s;animation-delay:-2s"></span><span class="promo-flake" style="left:20%;width:3px;height:3px;opacity:0.45;animation-duration:12s;animation-delay:-9s"></span><span class="promo-flake" style="left:24%;width:4px;height:4px;opacity:0.65;animation-duration:9s;animation-delay:-5s"></span><span class="promo-flake" style="left:28%;width:5px;height:5px;opacity:0.55;animation-duration:14s;animation-delay:-11s"></span><span class="promo-flake" style="left:32%;width:3px;height:3px;opacity:0.5;animation-duration:8.5s;animation-delay:-3s"></span><span class="promo-flake" style="left:36%;width:4px;height:4px;opacity:0.7;animation-duration:11.5s;animation-delay:-8s"></span><span class="promo-flake" style="left:40%;width:6px;height:6px;opacity:0.75;animation-duration:10.5s;animation-delay:-6s"></span><span class="promo-flake" style="left:44%;width:3px;height:3px;opacity:0.4;animation-duration:13.5s;animation-delay:-10s"></span><span class="promo-flake" style="left:48%;width:5px;height:5px;opacity:0.6;animation-duration:9.5s;animation-delay:-1.5s"></span><span class="promo-flake" style="left:52%;width:4px;height:4px;opacity:0.55;animation-duration:12.5s;animation-delay:-7.5s"></span><span class="promo-flake" style="left:56%;width:3px;height:3px;opacity:0.5;animation-duration:8s;animation-delay:-4.5s"></span><span class="promo-flake" style="left:60%;width:5px;height:5px;opacity:0.65;animation-duration:11s;animation-delay:-9.5s"></span><span class="promo-flake" style="left:64%;width:4px;height:4px;opacity:0.6;animation-duration:9s;animation-delay:-2.5s"></span><span class="promo-flake" style="left:68%;width:3px;height:3px;opacity:0.45;animation-duration:13s;animation-delay:-6.5s"></span><span class="promo-flake" style="left:72%;width:6px;height:6px;opacity:0.7;animation-duration:10s;animation-delay:-12s"></span><span class="promo-flake" style="left:76%;width:4px;height:4px;opacity:0.5;animation-duration:12s;animation-delay:-5.5s"></span><span class="promo-flake" style="left:80%;width:5px;height:5px;opacity:0.6;animation-duration:8.5s;animation-delay:-8.5s"></span><span class="promo-flake" style="left:84%;width:3px;height:3px;opacity:0.4;animation-duration:14s;animation-delay:-3.5s"></span><span class="promo-flake" style="left:88%;width:6px;height:6px;opacity:0.75;animation-duration:11s;animation-delay:-10.5s"></span><span class="promo-flake" style="left:92%;width:4px;height:4px;opacity:0.55;animation-duration:9s;animation-delay:-1s"></span><span class="promo-flake" style="left:96%;width:3px;height:3px;opacity:0.45;animation-duration:12.5s;animation-delay:-7s"></span>';
+    // Drifting golden & mint confetti ribbons + champagne sparkles
+    const confettiShowerHtml =
+      '<span class="promo-ribbon" style="left:5%;width:7px;height:3px;background:#ffd87a;opacity:0.75;animation-duration:10s;animation-delay:-3s"></span>' +
+      '<span class="promo-ribbon" style="left:11%;width:4px;height:4px;border-radius:999px;background:#5de8d1;opacity:0.65;animation-duration:8.5s;animation-delay:-1s"></span>' +
+      '<span class="promo-ribbon" style="left:17%;width:8px;height:3px;background:#fff1c2;opacity:0.6;animation-duration:12s;animation-delay:-7s"></span>' +
+      '<span class="promo-ribbon" style="left:23%;width:5px;height:5px;border-radius:999px;background:#f6c95e;opacity:0.7;animation-duration:9.5s;animation-delay:-2s"></span>' +
+      '<span class="promo-ribbon" style="left:30%;width:7px;height:3px;background:#5de8d1;opacity:0.55;animation-duration:11.5s;animation-delay:-8s"></span>' +
+      '<span class="promo-ribbon" style="left:38%;width:6px;height:3px;background:#ffd87a;opacity:0.65;animation-duration:9s;animation-delay:-4.5s"></span>' +
+      '<span class="promo-ribbon" style="left:46%;width:4px;height:4px;border-radius:999px;background:#7aa2ff;opacity:0.6;animation-duration:13s;animation-delay:-10s"></span>' +
+      '<span class="promo-ribbon" style="left:53%;width:8px;height:3px;background:#fff1c2;opacity:0.65;animation-duration:10.5s;animation-delay:-6s"></span>' +
+      '<span class="promo-ribbon" style="left:61%;width:5px;height:5px;border-radius:999px;background:#ffd87a;opacity:0.7;animation-duration:8.8s;animation-delay:-2.5s"></span>' +
+      '<span class="promo-ribbon" style="left:69%;width:7px;height:3px;background:#5de8d1;opacity:0.65;animation-duration:11s;animation-delay:-9s"></span>' +
+      '<span class="promo-ribbon" style="left:77%;width:6px;height:3px;background:#f6c95e;opacity:0.75;animation-duration:9.2s;animation-delay:-5s"></span>' +
+      '<span class="promo-ribbon" style="left:84%;width:4px;height:4px;border-radius:999px;background:#fff1c2;opacity:0.6;animation-duration:12.5s;animation-delay:-7.5s"></span>' +
+      '<span class="promo-ribbon" style="left:91%;width:7px;height:3px;background:#ffd87a;opacity:0.7;animation-duration:10s;animation-delay:-1.5s"></span>' +
+      '<span class="promo-ribbon" style="left:96%;width:4px;height:4px;border-radius:999px;background:#5de8d1;opacity:0.55;animation-duration:13.5s;animation-delay:-6.5s"></span>';
 
-    const lightsSvg =
-      '<path d="M-6 4C22 30 46 30 66 20S112 6 132 20s34 16 54 2" stroke="#2f5d3a" stroke-width="1.4"/><g><circle cx="10" cy="16" r="6" fill="#ffd27a" opacity="0.18"/><rect x="8.4" y="11" width="3.2" height="3" rx="1" fill="#7a5a1c"/><circle cx="10" cy="16" r="2.6" fill="#ffe0a0"/></g><g><circle cx="30" cy="27" r="6" fill="#ffd27a" opacity="0.18"/><rect x="28.4" y="22" width="3.2" height="3" rx="1" fill="#7a5a1c"/><circle cx="30" cy="27" r="2.6" fill="#ffe0a0"/></g><g><circle cx="50" cy="28" r="6" fill="#ffd27a" opacity="0.18"/><rect x="48.4" y="23" width="3.2" height="3" rx="1" fill="#7a5a1c"/><circle cx="50" cy="28" r="2.6" fill="#ffe0a0"/></g><g><circle cx="70" cy="22" r="6" fill="#ffd27a" opacity="0.18"/><rect x="68.4" y="17" width="3.2" height="3" rx="1" fill="#7a5a1c"/><circle cx="70" cy="22" r="2.6" fill="#ffe0a0"/></g><g><circle cx="90" cy="15" r="6" fill="#ffd27a" opacity="0.18"/><rect x="88.4" y="10" width="3.2" height="3" rx="1" fill="#7a5a1c"/><circle cx="90" cy="15" r="2.6" fill="#ffe0a0"/></g><g><circle cx="110" cy="15" r="6" fill="#ffd27a" opacity="0.18"/><rect x="108.4" y="10" width="3.2" height="3" rx="1" fill="#7a5a1c"/><circle cx="110" cy="15" r="2.6" fill="#ffe0a0"/></g><g><circle cx="130" cy="24" r="6" fill="#ffd27a" opacity="0.18"/><rect x="128.4" y="19" width="3.2" height="3" rx="1" fill="#7a5a1c"/><circle cx="130" cy="24" r="2.6" fill="#ffe0a0"/></g><g><circle cx="150" cy="31" r="6" fill="#ffd27a" opacity="0.18"/><rect x="148.4" y="26" width="3.2" height="3" rx="1" fill="#7a5a1c"/><circle cx="150" cy="31" r="2.6" fill="#ffe0a0"/></g><g><circle cx="170" cy="25" r="6" fill="#ffd27a" opacity="0.18"/><rect x="168.4" y="20" width="3.2" height="3" rx="1" fill="#7a5a1c"/><circle cx="170" cy="25" r="2.6" fill="#ffe0a0"/></g>';
+    // Top-corner champagne-gold bunting & twinkling stars garland
+    const garlandSvg =
+      '<path d="M-4 6 Q48 34 102 18 Q144 6 184 22" stroke="#f6c95e" stroke-opacity="0.55" stroke-width="1.2" fill="none"/>' +
+      '<polygon points="16,14 28,20 19,32" fill="#ffd87a" fill-opacity="0.88"/>' +
+      '<polygon points="44,23 58,24 49,38" fill="#5de8d1" fill-opacity="0.82"/>' +
+      '<polygon points="74,23 88,20 82,35" fill="#fff1c2" fill-opacity="0.85"/>' +
+      '<polygon points="106,16 120,13 115,28" fill="#f6c95e" fill-opacity="0.85"/>' +
+      '<polygon points="138,12 152,14 144,28" fill="#5de8d1" fill-opacity="0.72"/>' +
+      '<path d="M35 42l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4Z" fill="#ffd87a" opacity="0.9"/>' +
+      '<path d="M98 34l1.1 2.7 2.7 1.1-2.7 1.1-1.1 2.7-1.1-2.7-2.7-1.1 2.7-1.1Z" fill="#5de8d1" opacity="0.85"/>' +
+      '<circle cx="64" cy="44" r="1.8" fill="#fff1c2" opacity="0.75"/>' +
+      '<circle cx="132" cy="36" r="1.5" fill="#ffd87a" opacity="0.7"/>';
 
     function lockScroll(lock) {
       document.documentElement.style.overflow = lock ? "hidden" : "";
@@ -579,23 +603,116 @@
           <div class="vz-promo-backdrop" data-promo-backdrop>
             <div role="dialog" aria-modal="true" aria-labelledby="christmas-promo-title" aria-describedby="christmas-promo-copy" tabindex="-1" class="vz-promo-dialog">
               <div aria-hidden="true" class="vz-promo-glow"></div>
-              <svg viewBox="0 0 180 64" fill="none" aria-hidden="true" class="vz-promo-lights vz-promo-lights-left">${lightsSvg}</svg>
-              <svg viewBox="0 0 180 64" fill="none" aria-hidden="true" class="vz-promo-lights vz-promo-lights-right">${lightsSvg}</svg>
-              <div aria-hidden="true" class="promo-snow vz-promo-layer"></div>
-              <div aria-hidden="true" class="vz-promo-layer vz-promo-snow-layer">${snowHtml}</div>
-              <div aria-hidden="true" class="vz-promo-tree">
-                <svg viewBox="0 0 200 260" fill="none"><ellipse cx="100" cy="252" rx="70" ry="9" fill="#3d060b" opacity="0.55"/><rect x="91" y="226" width="18" height="30" rx="4" fill="#6b3a1f"/><path d="M100 30 137 94q4 9-6 9H69q-10 0-6-9Z" fill="#2f8f5b"/><path d="M100 68 151 148q5 9-5 9H54q-10 0-5-9Z" fill="#247a4b"/><path d="M100 112 169 224q5 9-5 9H36q-10 0-5-9Z" fill="#1b633c"/><path d="M69 98h62" stroke="#eaf7ee" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/><path d="M54 152h92" stroke="#eaf7ee" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/><path d="M36 228h128" stroke="#eaf7ee" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/><path d="M100 2 106.5 15.5 121 17.5 110.5 28 113 42.5 100 35.5 87 42.5 89.5 28 79 17.5 93.5 15.5Z" fill="#ffd27a"/><path d="M62 122q38 22 76 0" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" opacity="0.75"/><path d="M44 186q56 30 112 0" stroke="#ffd27a" stroke-width="2" stroke-linecap="round" opacity="0.7"/><circle cx="83" cy="88" r="4.6" fill="#ffd27a"/><circle cx="116" cy="120" r="5" fill="#f7f4ec"/><circle cx="72" cy="142" r="4.6" fill="#ffd27a"/><circle cx="128" cy="168" r="5.4" fill="#f7f4ec"/><circle cx="92" cy="196" r="5.4" fill="#ffd27a"/><circle cx="140" cy="212" r="4.4" fill="#f7f4ec"/><circle cx="62" cy="210" r="4.4" fill="#ffd27a"/></svg>
+              <div aria-hidden="true" class="vz-promo-glow-mint"></div>
+              <svg viewBox="0 0 184 58" fill="none" aria-hidden="true" class="vz-promo-lights vz-promo-lights-left">${garlandSvg}</svg>
+              <svg viewBox="0 0 184 58" fill="none" aria-hidden="true" class="vz-promo-lights vz-promo-lights-right">${garlandSvg}</svg>
+              <div aria-hidden="true" class="promo-stardust vz-promo-layer"></div>
+              <div aria-hidden="true" class="vz-promo-layer vz-promo-snow-layer">${confettiShowerHtml}</div>
+
+              <!-- Right-side New Year 2027 Fireworks, Emblem & Clinking Champagne Flutes Diagram -->
+              <div aria-hidden="true" class="vz-promo-ny-art">
+                <svg viewBox="0 0 280 310" fill="none">
+                  <defs>
+                    <linearGradient id="ny-2027-grad" x1="40" y1="90" x2="240" y2="175" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#fff6d6"/>
+                      <stop offset="48%" stop-color="#ffd87a"/>
+                      <stop offset="100%" stop-color="#d89b2c"/>
+                    </linearGradient>
+                    <linearGradient id="ny-glass-liquid" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ffe7a3" stop-opacity="0.95"/>
+                      <stop offset="100%" stop-color="#e5a432" stop-opacity="0.72"/>
+                    </linearGradient>
+                    <radialGradient id="ny-fw-gold" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ffd87a" stop-opacity="0.5"/>
+                      <stop offset="100%" stop-color="#ffd87a" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="ny-fw-mint" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#5de8d1" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#5de8d1" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Firework burst 1 (Gold, upper-right) -->
+                  <g class="vz-ny-fw vz-ny-fw-1">
+                    <circle cx="198" cy="64" r="46" fill="url(#ny-fw-gold)"/>
+                    <g stroke="#ffd87a" stroke-linecap="round">
+                      <line x1="198" y1="24" x2="198" y2="42" stroke-width="2"/>
+                      <line x1="198" y1="86" x2="198" y2="104" stroke-width="2"/>
+                      <line x1="158" y1="64" x2="176" y2="64" stroke-width="2"/>
+                      <line x1="220" y1="64" x2="238" y2="64" stroke-width="2"/>
+                      <line x1="170" y1="36" x2="183" y2="49" stroke-width="1.8"/>
+                      <line x1="213" y1="79" x2="226" y2="92" stroke-width="1.8"/>
+                      <line x1="226" y1="36" x2="213" y2="49" stroke-width="1.8"/>
+                      <line x1="183" y1="79" x2="170" y2="92" stroke-width="1.8"/>
+                      <line x1="184" y1="29" x2="190" y2="45" stroke-width="1.2" opacity="0.75"/>
+                      <line x1="212" y1="29" x2="206" y2="45" stroke-width="1.2" opacity="0.75"/>
+                      <line x1="163" y1="50" x2="179" y2="56" stroke-width="1.2" opacity="0.75"/>
+                      <line x1="233" y1="50" x2="217" y2="56" stroke-width="1.2" opacity="0.75"/>
+                    </g>
+                    <circle cx="198" cy="18" r="2.2" fill="#fff4d2"/>
+                    <circle cx="244" cy="64" r="2.2" fill="#fff4d2"/>
+                    <circle cx="152" cy="64" r="2" fill="#ffd87a"/>
+                    <circle cx="231" cy="31" r="2" fill="#5de8d1"/>
+                    <circle cx="165" cy="31" r="2" fill="#fff4d2"/>
+                  </g>
+
+                  <!-- Firework burst 2 (Mint, mid-left) -->
+                  <g class="vz-ny-fw vz-ny-fw-2">
+                    <circle cx="88" cy="76" r="32" fill="url(#ny-fw-mint)"/>
+                    <g stroke="#5de8d1" stroke-linecap="round">
+                      <line x1="88" y1="48" x2="88" y2="61" stroke-width="1.7"/>
+                      <line x1="88" y1="91" x2="88" y2="104" stroke-width="1.7"/>
+                      <line x1="60" y1="76" x2="73" y2="76" stroke-width="1.7"/>
+                      <line x1="103" y1="76" x2="116" y2="76" stroke-width="1.7"/>
+                      <line x1="68" y1="56" x2="78" y2="66" stroke-width="1.4"/>
+                      <line x1="98" y1="86" x2="108" y2="96" stroke-width="1.4"/>
+                      <line x1="108" y1="56" x2="98" y2="66" stroke-width="1.4"/>
+                      <line x1="78" y1="86" x2="68" y2="96" stroke-width="1.4"/>
+                    </g>
+                    <circle cx="88" cy="43" r="1.8" fill="#a8f5e8"/>
+                    <circle cx="120" cy="76" r="1.8" fill="#ffd87a"/>
+                    <circle cx="64" cy="52" r="1.6" fill="#a8f5e8"/>
+                  </g>
+
+                  <!-- Art-Deco 2027 Emblem Frame -->
+                  <g>
+                    <rect x="42" y="114" width="196" height="68" rx="18" fill="#0b132b" fill-opacity="0.58" stroke="url(#ny-2027-grad)" stroke-width="1.4"/>
+                    <rect x="48" y="120" width="184" height="56" rx="13" fill="none" stroke="#ffd87a" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="4 4"/>
+                    <text x="140" y="162" text-anchor="middle" fill="url(#ny-2027-grad)" font-family="'Special Gothic Expanded One', 'Instrument Sans', sans-serif" font-size="42" letter-spacing="4">2027</text>
+                  </g>
+
+                  <!-- Clinking Champagne Flutes -->
+                  <g transform="translate(0, 10)">
+                    <!-- Left flute (tilted right) -->
+                    <g transform="rotate(14 118 248)">
+                      <path d="M104 196 h28 l-5 44 c-1 8-17 8-18 0 z" fill="#ffffff" fill-opacity="0.1" stroke="#fff2cf" stroke-width="1.7" stroke-linejoin="round"/>
+                      <path d="M107 214 h22 l-3 25 c-.8 6-15.2 6-16 0 z" fill="url(#ny-glass-liquid)"/>
+                      <line x1="118" y1="246" x2="118" y2="282" stroke="#fff2cf" stroke-width="1.8"/>
+                      <ellipse cx="118" cy="283" rx="14" ry="3.5" fill="none" stroke="#fff2cf" stroke-width="1.7"/>
+                    </g>
+                    <!-- Right flute (tilted left) -->
+                    <g transform="rotate(-14 166 248)">
+                      <path d="M152 196 h28 l-5 44 c-1 8-17 8-18 0 z" fill="#ffffff" fill-opacity="0.1" stroke="#fff2cf" stroke-width="1.7" stroke-linejoin="round"/>
+                      <path d="M155 214 h22 l-3 25 c-.8 6-15.2 6-16 0 z" fill="url(#ny-glass-liquid)"/>
+                      <line x1="166" y1="246" x2="166" y2="282" stroke="#fff2cf" stroke-width="1.8"/>
+                      <ellipse cx="166" cy="283" rx="14" ry="3.5" fill="none" stroke="#fff2cf" stroke-width="1.7"/>
+                    </g>
+                    <!-- Clink starburst & rising bubbles -->
+                    <path d="M142 186 l2.2 5.4 5.4 2.2-5.4 2.2-2.2 5.4-2.2-5.4-5.4-2.2 5.4-2.2Z" fill="#ffd87a"/>
+                    <circle cx="132" cy="182" r="2.2" fill="#5de8d1" opacity="0.9"/>
+                    <circle cx="152" cy="180" r="1.9" fill="#fff4d2" opacity="0.9"/>
+                    <circle cx="142" cy="175" r="1.5" fill="#ffd87a" opacity="0.8"/>
+                  </g>
+                </svg>
               </div>
-              <div aria-hidden="true" class="vz-promo-gifts">
-                <svg viewBox="0 0 220 100" fill="none"><rect x="140" y="44" width="52" height="52" rx="5" fill="#2f8f5b"/><rect x="135" y="34" width="62" height="14" rx="3" fill="#3aa06b"/><rect x="162" y="34" width="8" height="62" fill="#ffd27a"/><ellipse cx="158" cy="30" rx="9" ry="5.5" transform="rotate(-24 158 30)" fill="#ffd27a"/><ellipse cx="174" cy="30" rx="9" ry="5.5" transform="rotate(24 174 30)" fill="#ffd27a"/><circle cx="166" cy="31" r="3.5" fill="#ffe3a3"/><rect x="10" y="48" width="58" height="48" rx="5" fill="#ffd27a"/><rect x="5" y="38" width="68" height="15" rx="3" fill="#ffe3a3"/><rect x="35" y="38" width="8" height="58" fill="#a50f19"/><ellipse cx="31" cy="34" rx="7" ry="4.5" transform="rotate(-24 31 34)" fill="#ffe3a3"/><ellipse cx="47" cy="34" rx="7" ry="4.5" transform="rotate(24 47 34)" fill="#ffe3a3"/><circle cx="39" cy="35" r="2.8" fill="#5de8d1"/><rect x="82" y="62" width="46" height="34" rx="4" fill="#f7f4ec"/><rect x="77" y="54" width="56" height="12" rx="3" fill="#fff"/><rect x="101" y="54" width="7" height="42" fill="#2f8f5b"/><ellipse cx="98" cy="51" rx="7" ry="4.5" transform="rotate(-24 98 51)" fill="#2f8f5b"/><ellipse cx="111" cy="51" rx="7" ry="4.5" transform="rotate(24 111 51)" fill="#2f8f5b"/><circle cx="104.5" cy="52" r="2.8" fill="#5de8d1"/></svg>
-              </div>
-              <button type="button" data-promo-close aria-label="Close the Christmas offer" class="vz-promo-close">
+
+              <button type="button" data-promo-close aria-label="Close the Happy New Year 2027 offer" class="vz-promo-close">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
               </button>
               <div class="vz-promo-body">
-                <p class="vz-promo-eyebrow">Merry Christmas from Vibezen</p>
+                <p class="vz-promo-eyebrow">Happy New Year 2027 from Vibezen</p>
                 <h2 id="christmas-promo-title" class="vz-promo-title">A free gift for your business.</h2>
-                <p id="christmas-promo-copy" class="vz-promo-copy">We’re wrapping up the year with one free offer.</p>
+                <p id="christmas-promo-copy" class="vz-promo-copy">We’re kicking off 2027 with one free offer.</p>
                 <div role="radiogroup" aria-label="Choose your free offer" class="vz-promo-offers">
                   ${offers
                     .map(
@@ -784,10 +901,174 @@
     apply(isDark);
   }
 
+  // ---- Align Contact Form Section to Top of Screen on #enquiry Hash ----
+  function initEnquiryScrollAlign() {
+    const form = document.getElementById("enquiry");
+    if (!form) return;
+    const section = form.closest("section");
+    if (!section) return;
+
+    function scrollToSectionTop(smooth) {
+      const top = Math.max(0, Math.round(section.getBoundingClientRect().top + window.scrollY));
+      window.scrollTo({ top, behavior: smooth ? "smooth" : "instant" });
+    }
+
+    if (window.location.hash === "#enquiry") {
+      requestAnimationFrame(() => {
+        scrollToSectionTop(false);
+        setTimeout(() => scrollToSectionTop(false), 60);
+      });
+    }
+
+    window.addEventListener("hashchange", () => {
+      if (window.location.hash === "#enquiry") {
+        scrollToSectionTop(true);
+      }
+    });
+  }
+
+  // ---- Custom Rounded Select Dropdowns (progressively enhances visible <select> elements) ----
+  function initCustomSelects() {
+    const selects = document.querySelectorAll("main#content select:not([hidden])");
+    if (!selects.length) return;
+
+    const openMenus = [];
+    function closeAll(except) {
+      openMenus.forEach((item) => {
+        if (item !== except) item.close();
+      });
+    }
+
+    selects.forEach((select) => {
+      if (select.id === "ordering" || select.dataset.vzSelectInit) return;
+      select.dataset.vzSelectInit = "1";
+
+      const wrap = document.createElement("div");
+      wrap.className = "vz-select";
+      select.parentNode.insertBefore(wrap, select);
+      wrap.appendChild(select);
+      select.classList.add("vz-native-select");
+      select.tabIndex = -1;
+
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "vz-select-btn";
+      trigger.setAttribute("aria-haspopup", "listbox");
+      trigger.setAttribute("aria-expanded", "false");
+      if (select.getAttribute("aria-label")) {
+        trigger.setAttribute("aria-label", select.getAttribute("aria-label"));
+      }
+
+      const labelEl = document.createElement("span");
+      labelEl.className = "vz-select-label";
+
+      const arrow = document.createElement("span");
+      arrow.className = "vz-select-arrow";
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`;
+
+      trigger.append(labelEl, arrow);
+
+      const menu = document.createElement("div");
+      menu.className = "vz-select-menu";
+      menu.setAttribute("role", "listbox");
+      menu.setAttribute("data-lenis-prevent", "");
+      menu.hidden = true;
+
+      const opts = [];
+      function syncSelected() {
+        const cur = select.options[select.selectedIndex];
+        labelEl.textContent = cur ? cur.textContent.trim() : "";
+        opts.forEach((btn, idx) => {
+          const active = idx === select.selectedIndex;
+          btn.classList.toggle("is-selected", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+      }
+
+      Array.from(select.options).forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "vz-select-opt";
+        btn.setAttribute("role", "option");
+        btn.textContent = opt.textContent.trim();
+        btn.addEventListener("click", () => {
+          select.selectedIndex = idx;
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+          syncSelected();
+          close();
+          trigger.focus();
+        });
+        opts.push(btn);
+        menu.appendChild(btn);
+      });
+
+      wrap.append(trigger, menu);
+
+      function open() {
+        closeAll(api);
+        const rect = trigger.getBoundingClientRect();
+        const spaceBelow = window.innerHeight - rect.bottom;
+        const spaceAbove = rect.top;
+        wrap.classList.toggle("is-up", spaceBelow < 260 && spaceAbove > spaceBelow);
+        menu.hidden = false;
+        wrap.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+        const selBtn = opts[select.selectedIndex];
+        if (selBtn) selBtn.scrollIntoView({ block: "nearest" });
+      }
+
+      function close() {
+        menu.hidden = true;
+        wrap.classList.remove("is-open");
+        trigger.setAttribute("aria-expanded", "false");
+      }
+
+      const api = { close };
+      openMenus.push(api);
+
+      trigger.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (menu.hidden) open();
+        else close();
+      });
+
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          const dir = e.key === "ArrowDown" ? 1 : -1;
+          const next = Math.max(0, Math.min(select.options.length - 1, select.selectedIndex + dir));
+          if (next !== select.selectedIndex) {
+            select.selectedIndex = next;
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+            syncSelected();
+          }
+        } else if (e.key === "Escape") {
+          close();
+        }
+      });
+
+      select.addEventListener("change", syncSelected);
+      syncSelected();
+      // Re-sync after main.js URL ?topic= pre-selection runs
+      setTimeout(syncSelected, 0);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".vz-select")) closeAll(null);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeAll(null);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initHero();
     initHeroTypewriter();
     initSmoothScroll();
+    initEnquiryScrollAlign();
+    initCustomSelects();
     initCursorTrail();
     initTestimonialsCarousel();
     stripPageArrows();

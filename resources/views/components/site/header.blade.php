@@ -26,12 +26,8 @@
   <div class="header-overlay" aria-hidden="true"></div>
   <div class="header-wrap">
     <div class="header-pill">
-      <a class="brand vz-brand" href="/" aria-label="Vibezen Technology, back to top">
-        <img src="/assets/vibezen-logo.png" width="44" height="39" alt="">
-        <span class="brand-name vz-brand-name">
-          <span class="vz-brand-main">Vibezen</span>
-          <span class="vz-brand-sub">Technology</span>
-        </span>
+      <a class="brand vz-brand" href="/" aria-label="Vibezen, back to top">
+        <img class="vz-wordmark" src="/assets/vibezen-wordmark.svg?v={{ filemtime(public_path('assets/vibezen-wordmark.svg')) }}" width="164" height="40" alt="Vibezen">
       </a>
 
       <nav id="nav" class="nav-desktop" aria-label="Main">

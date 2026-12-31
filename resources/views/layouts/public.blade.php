@@ -19,12 +19,12 @@
   <meta property="og:image" content="{{ $seo['image'] ?? '' }}">
   <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v={{ filemtime(public_path('favicon.png')) }}">
   <link rel="apple-touch-icon" href="/favicon.png?v={{ filemtime(public_path('favicon.png')) }}">
-  <link rel="preload" href="/assets/vibezen-logo.png" as="image" type="image/png">
+  <link rel="preload" href="/assets/vibezen-wordmark.svg?v={{ filemtime(public_path('assets/vibezen-wordmark.svg')) }}" as="image" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
   @if($isHome)
     <link rel="preload" href="/assets/fonts/comforter-brush.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="preload" as="image" href="/assets/kathmandu-team.jpg" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/home/hero-spark-hands.jpg" fetchpriority="high">
   @endif
   <script>
     try {
@@ -43,6 +43,9 @@
   <link rel="stylesheet" href="/assets/solutions.css">
   <link rel="stylesheet" href="/assets/footer.css">
   <link rel="stylesheet" href="/assets/vibezen-redesign.css?v={{ filemtime(public_path('assets/vibezen-redesign.css')) }}">
+  @if($isHome)
+    <link rel="stylesheet" href="/assets/hero-spark.css?v={{ filemtime(public_path('assets/hero-spark.css')) }}">
+  @endif
   @if(!empty($schema))
     <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
   @endif
@@ -63,12 +66,15 @@
   <x-site.footer :page="$page" :services="$services ?? collect()" :solutions="$solutions ?? collect()" :projects="$projects ?? collect()" :posts="$posts ?? collect()" />
   <x-site.christmas-promo />
   <div id="cursor-trail-root" style="display:contents"></div>
-  <script src="/assets/main.js?v={{ filemtime(public_path('assets/main.js')) }}"></script>
-  <script src="/assets/motion.js"></script>
-  <script src="/assets/services.js"></script>
-  <script src="/assets/solutions.js"></script>
-  <script src="/assets/footer.js?v={{ filemtime(public_path('assets/footer.js')) }}"></script>
-  <script src="/assets/lenis.min.js"></script>
-  <script src="/assets/vibezen-feel.js?v={{ filemtime(public_path('assets/vibezen-feel.js')) }}"></script>
+  <script defer src="/assets/main.js?v={{ filemtime(public_path('assets/main.js')) }}"></script>
+  <script defer src="/assets/motion.js"></script>
+  <script defer src="/assets/services.js"></script>
+  <script defer src="/assets/solutions.js"></script>
+  <script defer src="/assets/footer.js?v={{ filemtime(public_path('assets/footer.js')) }}"></script>
+  <script defer src="/assets/lenis.min.js"></script>
+  <script defer src="/assets/vibezen-feel.js?v={{ filemtime(public_path('assets/vibezen-feel.js')) }}"></script>
+  @if($isHome)
+    <script defer src="/assets/hero-spark.js?v={{ filemtime(public_path('assets/hero-spark.js')) }}"></script>
+  @endif
 </body>
 </html>

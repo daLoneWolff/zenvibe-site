@@ -39,7 +39,7 @@ class Site {
     'name'=>$s['title'] ?? $page->label,
     'description'=>$s['description'] ?? '',
    ];
-   $org=['@type'=>'Organization','name'=>'Vibezen Technology','url'=>url('/'),'telephone'=>'+9779746230853','email'=>'info@vibezentechnology.com','logo'=>url('/assets/vibezen-mark.svg')];
+   $org=['@type'=>'Organization','name'=>'Vibezen Technology','url'=>url('/'),'telephone'=>'+9779746230853','email'=>'info@vibezentechnology.com','logo'=>url('/assets/vibezen-logo.svg')];
    $schema[$schema['@type']==='Service'?'provider':'publisher']=$org;
    if($schema['@type']==='BlogPosting'){$schema['headline']=$s['title']??$page->label;$schema['author']=$org;if(!empty($s['image']))$schema['image']=$s['image'];}
    $html=view($view,[

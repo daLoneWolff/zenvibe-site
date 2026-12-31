@@ -1,0 +1,117 @@
+/* ==========================================================================
+   LIGHT-THEME HERO ANIMATED BACKGROUND (Human-to-Robot Spark & Dark Spiral)
+   Active ONLY in Light Mode (html:not([data-dark-style]) body.is-home).
+   Dark Mode keeps the existing dark hero completely unchanged.
+   ========================================================================== */
+
+.hero-spark-stage {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #f8f6ee;
+}
+
+.hero-spark-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  user-select: none;
+}
+
+.hero-spark-canvas {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+/* Light-theme activation on Homepage Hero */
+html:not([data-dark-style]) body.is-home .sky {
+  background: #f8f6ee;
+  color: var(--navy);
+}
+
+html:not([data-dark-style]) body.is-home .sky .hero-bg {
+  display: none;
+}
+
+html:not([data-dark-style]) body.is-home .sky .hero-spark-stage {
+  display: block;
+}
+
+/* No white overlay/gradient on the light-theme hero artwork */
+html:not([data-dark-style]) body.is-home .sky .hero-shade {
+  display: none;
+  background: none;
+}
+
+/* Light-theme hero typography: crisp white + mint brush with subtle dark halo so every letter pops over both light & dark artwork zones */
+html:not([data-dark-style]) body.is-home .hero h1 {
+  color: #ffffff;
+  text-shadow:
+    0 2px 18px rgba(8, 16, 32, 0.78),
+    0 1px 4px rgba(8, 16, 32, 0.62);
+}
+
+html:not([data-dark-style]) body.is-home .hero h1 .font-brush {
+  color: var(--mint);
+  text-shadow:
+    0 2px 20px rgba(8, 16, 32, 0.82),
+    0 0 14px rgba(93, 232, 209, 0.35);
+}
+
+html:not([data-dark-style]) body.is-home .hero .hero-lead {
+  display: none;
+}
+
+html:not([data-dark-style]) body.is-home .hero .actions .btn.white {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--navy);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 24px -8px rgba(8, 16, 32, 0.45);
+}
+
+html:not([data-dark-style]) body.is-home .hero .actions .btn.white:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--cobalt);
+}
+
+/* Trusted partners ticker in light hero: crisp white with subtle dark shadow for legibility across the dark circle & light edge */
+html:not([data-dark-style]) body.is-home .hero-partners {
+  border-top-color: rgba(255, 255, 255, 0.22);
+}
+html:not([data-dark-style]) body.is-home .hero-partners .hp-item {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(8, 16, 32, 0.75);
+}
+html:not([data-dark-style]) body.is-home .hero-partners .hp-item svg {
+  filter: drop-shadow(0 1px 4px rgba(8, 16, 32, 0.65));
+}
+
+/* Unshrunk (.is-top) header in light theme: dark navy logo text over bright top-left corner, crisp white centered nav links over dark circle */
+html:not([data-dark-style]) body.is-home .vz-header.is-top .vz-brand-main,
+html:not([data-dark-style]) body.is-home .vz-header.is-top .vz-brand-sub {
+  color: var(--navy);
+}
+html:not([data-dark-style]) body.is-home .vz-header.is-top .nav-link,
+html:not([data-dark-style]) body.is-home .vz-header.is-top .nav-link.is-active,
+html:not([data-dark-style]) body.is-home .vz-header.is-top .trigger,
+html:not([data-dark-style]) body.is-home .vz-header.is-top .drop summary,
+html:not([data-dark-style]) body.is-home .vz-header.is-top .vz-menu-btn {
+  color: #ffffff;
+  text-shadow: none;
+}
+html:not([data-dark-style]) body.is-home .vz-header.is-top .nav-link:hover,
+html:not([data-dark-style]) body.is-home .vz-header.is-top .trigger:hover,
+html:not([data-dark-style]) body.is-home .vz-header.is-top .drop summary:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+
