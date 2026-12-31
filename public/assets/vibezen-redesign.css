@@ -7999,6 +7999,16 @@ html[data-dark-style] body.is-home #projects .grid .case {
   border-color: var(--dk-border) !important;
   box-shadow: var(--dk-shadow) !important;
 }
+html[data-dark-style] body.is-home #projects .case .scene,
+html[data-dark-style] body.is-home #projects .art0 {
+  background: linear-gradient(180deg, #eef4ff 0%, #dfeaff 100%) !important;
+}
+html[data-dark-style] body.is-home #projects .art1 {
+  background: linear-gradient(180deg, #f7f2eb 0%, #ede4d8 100%) !important;
+}
+html[data-dark-style] body.is-home #projects .art2 {
+  background: linear-gradient(180deg, #f0ecff 0%, #e2dcff 100%) !important;
+}
 
 /* Client reviews */
 html[data-dark-style] body.is-home .vzGoogleBadge,
@@ -8466,9 +8476,6 @@ html[data-dark-style] body:not(.is-home) .vzReviews .vzReviewDots button.is-acti
 }
 
 /* Comprehensive dark-mode sweep for all remaining page components */
-html[data-dark-style] body.is-home #projects .art0 {
-  background: var(--dk-inset) !important;
-}
 html[data-dark-style] .vz-header #mega-services .svcList .entry .icon {
   background: var(--dk-accent-soft) !important;
   color: var(--mint) !important;
