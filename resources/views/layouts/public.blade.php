@@ -19,7 +19,7 @@
   <meta property="og:image" content="{{ $seo['image'] ?? '' }}">
   <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v={{ filemtime(public_path('favicon.png')) }}">
   <link rel="apple-touch-icon" href="/favicon.png?v={{ filemtime(public_path('favicon.png')) }}">
-  <link rel="preload" href="/assets/vibezen-wordmark.svg?v={{ filemtime(public_path('assets/vibezen-wordmark.svg')) }}" as="image" type="image/svg+xml">
+  <link rel="preload" href="/assets/vibezen-wordmark-compact.svg?v={{ filemtime(public_path('assets/vibezen-wordmark-compact.svg')) }}" as="image" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/special-gothic-expanded-one.woff2" as="font" type="font/woff2" crossorigin>
   @if($isHome)

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 180" width="696" height="180" fill="none" role="img" aria-label="Vibezen">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 264" width="696" height="264" fill="none" role="img" aria-label="Vibezen Technology">
   <defs>
     <!-- V mark gradients (exact Vibezen 3D ribbon V) -->
     <linearGradient id="vz-left-shade" x1="18" y1="22" x2="144" y2="156" gradientUnits="userSpaceOnUse">
@@ -123,4 +123,7 @@
     <path d="M 157.5 78.5 C 168 87.5 187.5 89.0 202 78.5 C 213.5 68.5 219 48.0 213.5 30.2" stroke="url(#vz-rim)" stroke-width="1.75" stroke-linecap="round"/>
     <path d="M 155 47 C 167 31.5 182 22.5 198 22.7 C 205 23.0 210 25.4 213.5 29.8" stroke="#7AF4FF" stroke-opacity="0.65" stroke-width="1.15" stroke-linecap="round"/>
   </g>
+
+  <!-- ===== ALL-CAPS "TECHNOLOGY" SUBTITLE SPREAD FROM V BOTTOM TO N ===== -->
+  <text x="146" y="250" textLength="504" lengthAdjust="spacing" fill="#FFFFFF" font-family="'Special Gothic Expanded One', sans-serif" font-size="52" font-weight="400">TECHNOLOGY</text>
 </svg>
