@@ -882,7 +882,7 @@
       btn.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
       btn.title = isDark ? "Switch to light theme" : "Switch to dark theme";
       try {
-        localStorage.setItem("vz_dark_preview", isDark ? "obsidian" : "");
+        localStorage.setItem("vz_dark_preview", isDark ? "obsidian" : "light");
       } catch {}
     }
 
@@ -893,10 +893,10 @@
 
     document.body.appendChild(btn);
 
-    let isDark = false;
+    let isDark = true;
     try {
       const stored = localStorage.getItem("vz_dark_preview");
-      isDark = stored === "obsidian" || stored === "navy" || stored === "slate";
+      isDark = stored !== "light";
     } catch {}
     apply(isDark);
   }

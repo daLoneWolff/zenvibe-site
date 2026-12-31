@@ -30,7 +30,7 @@
     try {
       document.documentElement.dataset.theme = "light";
       var _vzDk = localStorage.getItem("vz_dark_preview");
-      if (_vzDk === "obsidian" || _vzDk === "navy" || _vzDk === "slate") {
+      if (_vzDk !== "light") {
         document.documentElement.setAttribute("data-dark-style", "obsidian");
       }
     } catch {}
