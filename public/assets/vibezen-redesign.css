@@ -821,9 +821,6 @@ main#content > :where(section, div) + :where(section, div) { margin-top: -1px; }
   font-size: inherit;
 }
 .vz-footer .vz-brand { color: var(--white); }
-html[data-dark-style] .vz-footer .vz-brand img.vz-wordmark {
-  filter: brightness(0) invert(1);
-}
 .vz-footer-blurb {
   margin: 1rem 0 0;
   max-width: 24rem;
