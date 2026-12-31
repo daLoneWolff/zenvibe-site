@@ -224,3 +224,132 @@
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false)})
  document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!dock.contains(e.target))open(false)})
 })()
+
+;(()=>{
+ const footer=document.querySelector('footer.vz-footer')
+ if(!footer||footer.querySelector('.vz-footer-snow'))return
+ const reduced=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches
+ const isDark=()=>document.documentElement.hasAttribute('data-dark-style')
+
+ const canvas=document.createElement('canvas')
+ canvas.className='vz-footer-snow'
+ canvas.setAttribute('aria-hidden','true')
+ footer.insertBefore(canvas,footer.firstChild)
+
+ const ctx=canvas.getContext('2d',{alpha:true})
+ if(!ctx)return
+
+ let w=1,h=1,dpr=1,inView=false,rafId=0,lastMs=0
+ const flakes=[],wisps=[]
+
+ function seed(){
+  flakes.length=0
+  wisps.length=0
+  const count=Math.max(95,Math.min(180,Math.round(w/9)))
+  for(let i=0;i<count;i++){
+   const depth=0.35+Math.random()*0.65
+   flakes.push({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    r:(1.0+Math.random()*2.3)*depth,
+    vx:(2.0+Math.random()*3.6)*depth,
+    vy:(-0.35+Math.random()*0.8)*depth,
+    phase:Math.random()*Math.PI*2,
+    amp:0.25+Math.random()*0.6,
+    alpha:(0.4+Math.random()*0.55)*depth
+   })
+  }
+  for(let i=0;i<9;i++){
+   wisps.push({
+    x:Math.random()*w,
+    y:h*(0.18+Math.random()*0.72),
+    len:120+Math.random()*180,
+    vx:3.0+Math.random()*2.6,
+    phase:Math.random()*Math.PI*2,
+    alpha:0.1+Math.random()*0.11
+   })
+  }
+ }
+
+ function resize(){
+  const rect=canvas.getBoundingClientRect()
+  w=Math.max(1,Math.round(rect.width))
+  h=Math.max(1,Math.round(rect.height))
+  dpr=Math.min(window.devicePixelRatio||1,1.5)
+  canvas.width=Math.round(w*dpr)
+  canvas.height=Math.round(h*dpr)
+  seed()
+ }
+
+ function draw(now){
+  ctx.setTransform(dpr,0,0,dpr,0,0)
+  ctx.clearRect(0,0,w,h)
+  const t=now*0.001
+  const gust=1+0.28*Math.sin(t*0.95)+0.14*Math.cos(t*2.1)
+
+  // Soft wispy windblown snow streaks gliding left -> right
+  ctx.lineCap='round'
+  for(let i=0;i<wisps.length;i++){
+   const wp=wisps[i]
+   wp.x+=wp.vx*gust
+   if(wp.x-wp.len>w+20){
+    wp.x=-wp.len-Math.random()*120
+    wp.y=h*(0.22+Math.random()*0.64)
+   }
+   const waveY=Math.sin(t*1.6+wp.phase)*6
+   const g=ctx.createLinearGradient(wp.x-wp.len,wp.y,wp.x,wp.y+waveY)
+   g.addColorStop(0,'rgba(255,255,255,0)')
+   g.addColorStop(0.55,`rgba(255,255,255,${wp.alpha})`)
+   g.addColorStop(1,'rgba(255,255,255,0)')
+   ctx.strokeStyle=g
+   ctx.lineWidth=1.8
+   ctx.beginPath()
+   ctx.moveTo(wp.x-wp.len,wp.y)
+   ctx.quadraticCurveTo(wp.x-wp.len*0.45,wp.y-5+waveY*0.5,wp.x,wp.y+waveY)
+   ctx.stroke()
+  }
+
+  // Windblown snow particles sweeping left -> right across the peaks
+  for(let i=0;i<flakes.length;i++){
+   const f=flakes[i]
+   f.x+=f.vx*gust
+   f.y+=f.vy+Math.sin(t*2.2+f.phase)*f.amp
+   if(f.x>w+10){f.x=-8-Math.random()*30;f.y=Math.random()*h}
+   if(f.y<-10)f.y=h+8
+   else if(f.y>h+10)f.y=-8
+
+   // Tiny motion-streaked snow grain
+   ctx.fillStyle=`rgba(255,255,255,${f.alpha})`
+   ctx.beginPath()
+   ctx.ellipse(f.x,f.y,f.r*1.55,f.r*0.85,-0.12,0,Math.PI*2)
+   ctx.fill()
+  }
+ }
+
+ function frame(now){
+  rafId=0
+  if(!inView||document.hidden||isDark()||reduced())return
+  if(now-lastMs>=32){lastMs=now;draw(now)}
+  rafId=requestAnimationFrame(frame)
+ }
+
+ function sync(){
+  if(!inView||document.hidden||isDark()||reduced()){
+   if(rafId){cancelAnimationFrame(rafId);rafId=0}
+   return
+  }
+  if(!rafId){resize();rafId=requestAnimationFrame(frame)}
+ }
+
+ if('IntersectionObserver' in window){
+  new IntersectionObserver(entries=>{
+   inView=entries[0]?.isIntersecting!==false
+   sync()
+  },{threshold:0.01}).observe(footer)
+ }else{inView=true}
+
+ window.addEventListener('resize',()=>{if(inView&&!isDark())resize()},{passive:true})
+ document.addEventListener('visibilitychange',sync)
+ new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-dark-style']})
+ sync()
+})()

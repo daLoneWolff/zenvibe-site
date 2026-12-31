@@ -674,15 +674,8 @@
                     <circle cx="64" cy="52" r="1.6" fill="#a8f5e8"/>
                   </g>
 
-                  <!-- Art-Deco 2027 Emblem Frame -->
-                  <g>
-                    <rect x="42" y="114" width="196" height="68" rx="18" fill="#0b132b" fill-opacity="0.58" stroke="url(#ny-2027-grad)" stroke-width="1.4"/>
-                    <rect x="48" y="120" width="184" height="56" rx="13" fill="none" stroke="#ffd87a" stroke-opacity="0.28" stroke-width="0.9" stroke-dasharray="4 4"/>
-                    <text x="140" y="162" text-anchor="middle" fill="url(#ny-2027-grad)" font-family="'Special Gothic Expanded One', 'Instrument Sans', sans-serif" font-size="42" letter-spacing="4">2027</text>
-                  </g>
-
-                  <!-- Clinking Champagne Flutes -->
-                  <g transform="translate(0, 10)">
+                  <!-- Clinking Champagne Flutes centered beneath the fireworks -->
+                  <g transform="translate(142, 198) scale(1.16) translate(-142, -238)">
                     <!-- Left flute (tilted right) -->
                     <g transform="rotate(14 118 248)">
                       <path d="M104 196 h28 l-5 44 c-1 8-17 8-18 0 z" fill="#ffffff" fill-opacity="0.1" stroke="#fff2cf" stroke-width="1.7" stroke-linejoin="round"/>
