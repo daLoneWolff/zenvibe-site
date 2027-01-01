@@ -4466,7 +4466,7 @@ body.is-home .journeyTop {
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url('/assets/pokhara.jpg') center / cover no-repeat;
+  background: var(--vz-pokhara-jpg,url('/assets/pokhara.jpg')) center / cover no-repeat;
   transition: transform 0.6s var(--ease-out-soft);
   pointer-events: none;
 }
@@ -4490,13 +4490,13 @@ body.is-home .journeyTop {
   background: var(--navy);
 }
 .workindex .identity.id1:before {
-  background-image: url('/assets/nepal-handicrafts.jpg');
+  background-image: var(--vz-nepal-handicrafts-jpg,url('/assets/nepal-handicrafts.jpg'));
 }
 .workindex .identity.id2 {
   background: var(--navy);
 }
 .workindex .identity.id2:before {
-  background-image: url('/assets/kathmandu-market.jpg');
+  background-image: var(--vz-kathmandu-market-jpg,url('/assets/kathmandu-market.jpg'));
 }
 .workindex .identity strong {
   display: none !important;
@@ -8206,7 +8206,7 @@ html:not([data-dark-style]) .vz-footer::before {
   height: min(68%, 27rem);
   z-index: 0;
   pointer-events: none;
-  background: url("/assets/footer-mountain.jpg") center bottom / cover no-repeat;
+  background: var(--vz-footer-mountain-jpg,url("/assets/footer-mountain.jpg")) center bottom / cover no-repeat;
   opacity: 0.88;
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 26%, rgba(0, 0, 0, 0.96) 60%, #000 100%);
   mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 26%, rgba(0, 0, 0, 0.96) 60%, #000 100%);

@@ -1,5 +1,7 @@
 <?php
 use App\Http\Admin;
+use App\Http\MediaLibrary;
+Route::get('/media/{name}',[MediaLibrary::class,'serve'])->where('name','[a-f0-9-]{36}\.(jpg|png|webp|gif)');
 use App\Http\Chatbot;
 use App\Http\Collections;
 use App\Models\Page;
@@ -17,6 +19,15 @@ Route::middleware(['auth','auth.session'])->prefix('admin')->group(function(){
   Route::post('/','save');
   Route::put('/{entry}','save');
   Route::delete('/{entry}','destroy');
+ });
+ Route::prefix('media')->controller(MediaLibrary::class)->group(function(){
+  Route::get('/','index');
+  Route::get('/choices',fn()=>\App\Models\Media::orderBy('original')->latest('id')->get(['id','title','path']));
+  Route::post('/','upload')->middleware('throttle:30,1');
+  Route::get('/{media}','edit');
+  Route::put('/{media}','update');
+  Route::post('/{media}/placement','assign');
+  Route::delete('/{media}','destroy');
  });
  Route::post('logout',[Admin::class,'logout']);
  Route::get('/',[Admin::class,'home']);

@@ -98,7 +98,7 @@
     stage.setAttribute("aria-hidden", "true");
 
     const img = document.createElement("img");
-    img.src = "/assets/home/hero-spark-hands.jpg";
+    img.src = document.documentElement.dataset.sparkImage || "/assets/home/hero-spark-hands.jpg";
     img.alt = "";
     img.className = "hero-spark-img";
     img.decoding = "async";

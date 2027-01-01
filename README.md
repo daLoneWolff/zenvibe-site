@@ -1,11 +1,13 @@
-# Vibezen Technology CMS v0.2.0
+# Vibezen Technology CMS v0.3.0
+
+For existing sites read UPGRADE-v0.3.0.md first.
 
 ## First run on localhost
 
 Use PHP 8.4.1 or newer in the 8.4 series with pdo_mysql, DOM, mbstring, openssl, fileinfo, ctype, tokenizer, XML, curl, filter and session enabled. Check the CLI version with php -v and php -m. The bundled vendor folder is ready to use. Composer and Node builds are not required for this installation.
 
 1. Extract the entire ZIP outside any publicly accessible web directory. In a terminal open the folder containing artisan.
-2. Start your MySQL server. Use phpMyAdmin to create a new empty database named vibezen_local with utf8mb4_unicode_ci. Select it and import database/vibezen.sql. It contains 35 pages, 36 entries and no users or private submissions. Alternatively, after step 4 use php artisan migrate --seed on an empty database instead of SQL import. Use only one method.
+2. Start your MySQL server. Use phpMyAdmin to create a new empty database named vibezen_local with utf8mb4_unicode_ci. Select it and import database/vibezen.sql. It contains 35 pages, 40 entries and 52 original media records and no users or private submissions. Alternatively, after step 4 use php artisan migrate --seed on an empty database instead of SQL import. Use only one method.
 3. Windows Command Prompt or PowerShell users can run the following command. On macOS/Linux use cp instead of copy.
 
     copy .env.local.example .env
@@ -29,7 +31,7 @@ Back up the old folder and database. Use a separate copy of the database for a t
 - Use Services, Solutions, Projects, Blog, Clients or Reviews in the sidebar. Add new publishes immediately. To delete, open Edit, scroll down and confirm permanent deletion. Deleting an item removes the linked page. Original template URLs are reserved and cannot be reused through Add new. Use a backup for recovery.
 - The first four modules have detail pages. Page & SEO edits body text, metadata, canonical URL, robots and social previews. Edit controls the listing title, summary and category where applicable. Once edited, the shared listing title takes priority over the original H1. New URLs are fixed after publication. The SEO score is a seven-point editorial check. /sitemap.xml uses saved canonicals and excludes noindex pages.
 - Original pages retain their custom layouts and demos. New detail pages use the site's shared styling and a standard title, summary, optional image, body and applicable call to action. New solutions link to the general demo form. Unique interactive applications require development.
-- Use image URLs or paths under /assets/. No file uploads. Clients and reviews are cards, with a Sample checkbox. Review sample data before publishing. The original menu, selected homepage items and footer are curated. Custom links embedded in editorial text, fixed illustrations and hard-coded demo content are not automatically rewritten.
+- Use Media Library, an image URL or a path under /assets/. Clients and reviews are cards, with a Sample checkbox. Review sample data before publishing. The original menu, selected homepage items and footer are curated. Custom links embedded in editorial text, fixed illustrations and hard-coded demo content are not automatically rewritten.
 - Contact and demo submissions go to the database inbox. No email transport is configured. Global colors override five light theme tokens.
 
 ## Hosting and verification

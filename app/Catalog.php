@@ -20,13 +20,12 @@ class Catalog {
   foreach(Entry::ROOT as $module=>$root){
    $items=$groups->get($module,collect());
    if(in_array($module,['Clients','Reviews'])){
-    if($items->count()!==($module==='Clients'?13:3)||$items->contains(fn($x)=>$x->version>1||is_null($x->slot)))
-     $this->people($module,$items);
+    $this->people($module,$items);
     continue;
    }
    $byPath=$items->keyBy('page.path');
    $counter=$this->one(".glanceBoard a[href='/$root/'] strong");
-   if($counter&&!$counter->hasAttribute('data-static-count')){$counter->textContent=$items->count();$counter->setAttribute('data-count',$items->count());}
+   if($counter){$counter->textContent=$items->count();$counter->setAttribute('data-count',$items->count());}
    $changed=false;
    foreach(glob(base_path("frontend/dist/$root/*/index.html")) as $file){
     $path=$root.'/'.basename(dirname($file));
@@ -106,8 +105,9 @@ class Catalog {
    if($label=$card->querySelector('small.label'))$label->textContent=$row->category;
   }
   if($row->image){
+   if($card->matches('.tryCard')){$this->add($card->querySelector('h3'),$this->photo($row,'32px'),true);return;}
    if($img=$card->querySelector('img'))$img->setAttribute('src',$row->image);
-   elseif($frame=$card->querySelector('.brandframe,.folioArt,.mini,.pxPanel,.specItem>div')) {
+   elseif($frame=$card->querySelector('.brandframe,.folioArt,.mini,.specItem>div')) {
     $frame->textContent='';$this->add($frame,$this->photo($row));
    }elseif($card->matches('a.tile')){$card->querySelector('svg')?->remove();$this->add($card,$this->photo($row,'48px'),true);}
   }
@@ -150,29 +150,42 @@ class Catalog {
   $clients=$module==='Clients';
   $area=$this->one($clients?'.vzClients':'.vzReviews');
   $grid=$this->one('main .grid');
-  if(!$clients&&$this->one('main .grid .tile blockquote')){
+  if(!$clients&&$this->one('.testimonials-sec .grid')){
+   $grid=$this->one('.testimonials-sec .grid');
    $grid->textContent='';
-   foreach($items as $row){
-    $label=$row->sample?'Sample review':'Client review';
-    $this->add($grid,'<div class="tile"><div class="label">'.$label.'</div><blockquote>“'.e($row->summary).'”</blockquote><strong>'.e($row->title).' · '.e($row->category).'</strong></div>');
-   }
+   $this->add($grid,view('admin.review-tiles',compact('items'))->render());
   }
   if(!$area)return;
-  if(!$items->count()){$area->remove();return;}
   if($clients){
+   foreach($this->all('.hero-partners-set') as $track){
+    $original=iterator_to_array($track->querySelectorAll('.hp-item'));
+    $track->textContent='';
+    foreach($items as $row){
+     if($row->version===1&&$row->slot!==null&&isset($original[$row->slot])){
+      $track->append($original[$row->slot]);continue;
+     }
+     $mark=$row->image?$this->photo($row,'36px'):'<i>'.e($row->summary).'</i>';
+     $this->add($track,'<div class="hp-item" aria-label="'.e($row->title).'">'.$mark.'</div>');
+    }
+   }
+   if(!$items->count()){$this->one('.hero-partners')?->remove();$area->remove();return;}
    $wall=$this->one('.logoWall');
-   $original=iterator_to_array($this->all('.logoWall>div'));
-   foreach($original as $node)$node->remove();
-   $this->one('#valued-clients .label')->textContent=$items->contains('sample',true)?'Preview · Includes sample logos':'Clients';
+   if(!$wall)return;
+   $original=iterator_to_array($wall->querySelectorAll('div[style],figure.vz-extra-client'));
+   $wall->textContent='';
+   if($label=$this->one('#valued-clients .label'))$label->textContent=$items->contains('sample',true)?'Preview · Includes sample logos':'Clients';
    foreach($items as $row){
-    if($row->slot!==null&&$row->version===1){$wall->lastElementChild->before($original[$row->slot]);continue;}
+    if($row->slot!==null&&$row->version===1&&isset($original[$row->slot])){$wall->append($original[$row->slot]);continue;}
     $mark=$row->image?$this->photo($row,'42px'):e($row->summary);
-    $this->add($wall,'<div style="--brand:#1758b4"><strong>'.$mark.'</strong><small>'.e($row->title).($row->sample?' · Sample':'').'</small></div>',true);
+    $this->add($wall,'<div style="--brand:#1758b4"><strong>'.$mark.'</strong><small>'.e($row->title).($row->sample?' · Sample':'').'</small></div>');
    }
   }else{
-   $this->one('.vzHead .more')->textContent='All reviews';
-   $box=$this->one('.vzSlide')->parentNode;$box->textContent='';
-   foreach($items->reverse()->values() as $i=>$row){
+   if(!$items->count()){$area->remove();return;}
+   if($more=$this->one('.vzHead .more'))$more->textContent='All reviews';
+   $box=$this->one('.vzReviewTrack')??$this->one('.vzSlide')?->parentNode;
+   if(!$box)return;
+   $box->textContent='';
+   foreach($items->sortBy(fn($r)=>$r->slot??-$r->id)->values() as $i=>$row){
     $label=($row->sample?'Sample review':'Client review').'　/　'.($i+1).' of '.$items->count();
     $img=$row->image?$this->photo($row,'50px'):'';
     $this->add($box,'<div class="vzSlide" '.($i?'hidden':'').'><div><div class="label">'.$label.'</div><blockquote>“'.e($row->summary).'”</blockquote><div class="byClient">'.$img.'<span><strong>'.e($row->title).'</strong><small>'.e($row->category).'</small></span></div></div></div>');

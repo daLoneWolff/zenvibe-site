@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>@yield('title') · Vibezen CMS</title><link rel="icon" href="/assets/vibezen-mark.svg"><link rel="stylesheet" href="/cms/admin.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>@yield('title') · Vibezen CMS</title><link rel="icon" href="/assets/vibezen-mark.svg"><link rel="stylesheet" href="/cms/admin.css"><link rel="stylesheet" href="/cms/media.css"></head>
 <body>
 @php
 $groups=['Pages'=>'files','Services'=>'wrench','Solutions'=>'blocks','Projects'=>'folder-open','Blog'=>'book-open','Clients'=>'users','Reviews'=>'messages-square'];
@@ -14,6 +14,7 @@ $brand='<a class="brand" href="/admin"><img src="/assets/vibezen-mark.svg" width
 @foreach($groups as $name=>$icon)
 <a href="{{$name==='Pages'?'/admin/pages?section=Pages':'/admin/collections/'.$name}}"><img src="/cms/{{$icon}}.svg" alt="">{{$name}}</a>
 @endforeach
+<a href="/admin/media"><img src="/cms/image.svg" alt="">Media Library</a>
 <small>Site tools</small>
 <a href="/admin/pages"><img src="/cms/search.svg" alt="">SEO checker</a>
 <a href="/admin/colors"><img src="/cms/palette.svg" alt="">Global colors</a></nav>
@@ -27,8 +28,9 @@ $brand='<a class="brand" href="/admin"><img src="/assets/vibezen-mark.svg" width
 @if($errors->any())<p class="alert error" role="alert">{{$errors->first()}}</p>@endif
 @yield('body')
 @auth
-<footer>Vibezen Technology CMS · v0.2.0　 /　 Nepal time</footer></main></div>
+<footer>Vibezen Technology CMS · v0.3.0　 /　 Nepal time</footer></main></div>
 @else
 </div></div>
 @endauth
-<script src="/cms/admin.js"></script></body></html>
+<script src="/cms/admin.js"></script>@stack('media')
+<script src="/cms/media.js"></script></body></html>

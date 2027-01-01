@@ -18,6 +18,8 @@
 @if($module==='Services')<label>Category<select name="category">@foreach(\App\Models\Entry::CATEGORIES as $c)<option @selected($c===old('category',$entry->category))>{{$c}}</option>@endforeach</select></label>
 @elseif(!in_array($module,['Clients','Solutions']))<label>{{$module==='Reviews'?'Role or location':'Category'}}<input required name="category" value="{{old('category',$entry->category)}}"></label>@endif
 <label>{{$module==='Clients'?'Logo':'Image'}} URL<input name="image" placeholder="https://…" value="{{old('image',$entry->image)}}"></label>
+@include('admin.picker',['field'=>'image'])
+@if($module==='Reviews')<label>Rating · optional<input name="rating" type="number" min="1" max="5" step="0.1" value="{{old('rating',$entry->rating)}}"></label>@endif
 @if(!$detail)<label><input style="width:auto" type="checkbox" name="sample" value="1" @checked(old('sample',$entry->sample))> Label as sample</label>@endif
 <p>Saving publishes this record immediately.</p>
 <button class="primary">{{$entry->exists?'Save changes':'Publish'}}</button></section></div></div></form>

@@ -32,16 +32,17 @@ class Collections {
   $rules=['title'=>'required|string|max:180','summary'=>'required|string|max:1500','image'=>['nullable','string','max:2048',function($k,$v,$fail){
     $safeLocal=!str_contains($v,'..')&&preg_match('~^/assets/[A-Za-z0-9_./-]+$~D',$v);
     $safeRemote=filter_var($v,FILTER_VALIDATE_URL)&&preg_match('~^https?://~i',$v);
-    if(!$safeLocal&&!$safeRemote)$fail('Use an HTTP(S) image URL or /assets/ path.');
+    if(!$safeLocal&&!$safeRemote&&!\App\Models\Media::where('path',$v)->exists())$fail('Use an HTTP(S) image URL or /assets/ path.');
   }]];
   if($module==='Services')$rules['category']=['required',Rule::in(Entry::CATEGORIES)];
   elseif(in_array($module,['Projects','Blog','Reviews']))$rules['category']='required|string|max:90';
   if($detail&&!$entry)$rules['slug']=['required','max:120','regex:/^[a-z0-9]+(-[a-z0-9]+)*$/D'];
   if($detail&&$entry?->slot===null)$rules['body']='required|string|max:6000';
+  if($module==='Reviews')$rules['rating']='nullable|numeric|between:1,5|decimal:0,1';
   $data=$r->validate($rules);
   DB::transaction(function()use($r,$data,$module,$entry,$detail){
    $item=$entry?$this->locked($entry,$r):new Entry(['module'=>$module]);
-   $item->fill(array_intersect_key($data,array_flip(['title','summary','category','image'])));
+   $item->fill(array_intersect_key($data,array_flip(['title','summary','category','image','rating'])));
    $item->sample=!$detail&&$r->boolean('sample');
    if($detail){
     $p=$item->page;

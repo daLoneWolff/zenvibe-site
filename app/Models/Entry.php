@@ -9,6 +9,23 @@ class Entry extends \Illuminate\Database\Eloquent\Model {
  const CATEGORIES=['Development','Hosting','Marketing','Design'];
  public function page(){return $this->belongsTo(Page::class);}
  public static function dom($html){return \Dom\HTMLDocument::createFromString($html,LIBXML_NOERROR,'UTF-8');}
+ public static function importExamples(){
+  DB::transaction(function(){
+   if(DB::table('settings')->where('name','examples_v3')->exists())return;
+   foreach([5,4.5,5] as $i=>$rating)self::where('module','Reviews')->where('slot',$i)->where('sample',1)->where('version',1)->update(['rating'=>$rating]);
+   $extra=[
+    ['Clients',13,'Everest Logistics','Everest','',null],
+    ["Reviews", 3, "Prakash Thapa", "Tracking daily site updates and project expenses used to take hours of phone calls. Having everything in one dashboard saved our supervisors real time every week.", "Construction", 4.0],
+    ["Reviews", 4, "Nabin Adhikari", "Our hotel website loads quickly on mobile and guests can send room enquiries directly without calling. Bookings from Pokhara and Kathmandu visitors picked up noticeably.", "Hospitality", 5.0],
+    ["Reviews", 5, "Srijana Poudel", "The product catalogue and filter layout made it easy for customers to compare handmade items and message us with exact sizes right away.", "E-commerce", 4.5],
+   ];
+   foreach($extra as [$module,$slot,$title,$summary,$category,$rating]){
+    if(self::where('module',$module)->where(fn($q)=>$q->where('slot',$slot)->orWhere('title',$title))->exists())continue;
+    self::create(compact('module','slot','title','summary','category','rating')+['sample'=>true]);
+   }
+   DB::table('settings')->insert(['name'=>'examples_v3','value'=>'1']);
+  });
+ }
  public static function install(){
   DB::transaction(function(){
    if(DB::table('settings')->where('name','collections_installed')->exists())return;

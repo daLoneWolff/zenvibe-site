@@ -79,6 +79,7 @@ class Site {
   },$html);
   $add='<meta name="keywords" content="'.e($s['keywords']).'"><meta name="twitter:card" content="summary_large_image">';
   foreach(['title','description','image'] as $k)$add.='<meta name="twitter:'.$k.'" content="'.e($meta['og:'.$k]).'">';
+  if(!str_contains($html,'name="csrf-token"'))$add.='<meta name="csrf-token" content="'.e(csrf_token()).'">';
   $theme=DB::table('settings')->pluck('value','name');
   $css='';
   foreach(['accent','ink','paper','soft','blue'] as $key)if(preg_match('/^#[a-fA-F0-9]{6}$/',$theme[$key]??''))$css.='--'.$key.':'.$theme[$key].';';
@@ -89,7 +90,7 @@ class Site {
    $html=str_replace('<select id="topic"','<select name="topic" id="topic"',$html);
    if(session('receipt'))$html=str_replace('</form>','<p role="status">'.e(session('receipt')).'</p></form>',$html);
   }
-  return response($html)->header('Cache-Control','private, no-store');
+  return response(Models\Media::apply($html,$page))->header('Cache-Control','private, no-store');
  }
 
  private static function viewFor(Page $page): ?string {

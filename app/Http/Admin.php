@@ -21,7 +21,7 @@ class Admin {
   $latest=Enquiry::latest('id')->limit(6)->get();
   $week=collect(range(6,0))->map(fn($i)=>today()->subDays($i));
   $counts=Enquiry::where('created_at','>=',$week->first())->selectRaw('date(created_at) as day, count(*) as total')->groupBy('day')->pluck('total','day');
-  return view('admin.home',compact('stats','latest','week','counts')+['total'=>Enquiry::count(),'new'=>Enquiry::where('status','New')->count(),'demos'=>Enquiry::where('kind','Demo')->count()]);
+  return view('admin.home',compact('stats','latest','week','counts')+['totals'=>\App\Models\Entry::selectRaw('module,count(*) as n')->groupBy('module')->pluck('n','module'),'images'=>\App\Models\Media::count(),'total'=>Enquiry::count(),'new'=>Enquiry::where('status','New')->count(),'demos'=>Enquiry::where('kind','Demo')->count()]);
  }
  public function pages(Request $r){
   $q=Page::orderBy('section')->orderBy('id');

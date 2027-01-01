@@ -81,7 +81,7 @@
 .vzArt strong{background:#1252db;color:white;text-align:center}
 #scene-0 .vzArt>div>div>*{border:1px dashed #688acb;background:white;color:#214384;text-align:center}
 #scene-1 .vzArt{filter:grayscale(.9)}
-#scene-2 .vzArt b{background:linear-gradient(#051a3944,#051a3988),url(pokhara.jpg) center/cover;color:white;font-size:22px}
+#scene-2 .vzArt b{background:linear-gradient(#051a3944,#051a3988),var(--vz-pokhara-jpg,url(pokhara.jpg)) center/cover;color:white;font-size:22px}
 #scene-3 .vzArt{background:linear-gradient(130deg,#087666,#70e9d9)}
 #scene-3 .vzArt b:before{content:'✓  ';color:#047356}
 .vzHead{display:flex;align-items:center;justify-content:space-between}
@@ -228,7 +228,7 @@
 .folioArt:before{content:'';position:absolute;inset:-40%;background:repeating-radial-gradient(ellipse at bottom left,transparent 0 16px,#ffffff38 17px,transparent 18px 23px);z-index:-1}
 .folioArt>div{background:white;box-shadow:0 5cqw 10cqw -2cqw #06173144;font-size:3cqw;border-radius:3cqw;overflow:hidden}
 .folioArt .lakeApp{width:46%;border:1.1cqw solid #152949;border-radius:6cqw;transform:rotate(-7deg) translate(-8%,9%);padding-bottom:6cqw}
-.lakeApp>div{background:linear-gradient(transparent,#052450b0),url(pokhara.jpg) center/cover;color:white;padding:21cqw 4cqw 4cqw;font-size:6cqw;font-weight:700;letter-spacing:-.04em}
+.lakeApp>div{background:linear-gradient(transparent,#052450b0),var(--vz-pokhara-jpg,url(pokhara.jpg)) center/cover;color:white;padding:21cqw 4cqw 4cqw;font-size:6cqw;font-weight:700;letter-spacing:-.04em}
 .lakeApp small{display:block;font-size:2.8cqw;font-weight:450;letter-spacing:0}
 .lakeApp span{display:block;font-weight:650;margin:3cqw 3cqw 1cqw}
 .lakeApp>small{margin-left:3cqw}

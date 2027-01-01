@@ -16,9 +16,10 @@
 @endforeach
 </div></section>
 <section class="panel"><h2>Manage content</h2>
-@foreach(['Services','Solutions','Projects','Blog'] as $key)
-<a class="quick" href="/admin/collections/{{$key}}"><img src="/cms/{{['Services'=>'wrench','Solutions'=>'blocks','Projects'=>'folder-open','Blog'=>'book-open'][$key]}}.svg" alt="">{{$key}}<b>{{$stats[$key]-1}}</b><img src="/cms/arrow-right.svg" alt=""></a>
+@foreach(['Services','Solutions','Projects','Blog','Clients','Reviews'] as $key)
+<a class="quick" href="/admin/collections/{{$key}}"><img src="/cms/{{['Services'=>'wrench','Solutions'=>'blocks','Projects'=>'folder-open','Blog'=>'book-open','Clients'=>'users','Reviews'=>'messages-square'][$key]}}.svg" alt="">{{$key}}<b>{{$totals[$key]??0}}</b><img src="/cms/arrow-right.svg" alt=""></a>
 @endforeach
+<a class="quick" href="/admin/media"><img src="/cms/image.svg" alt="">Media Library<b>{{$images}}</b><img src="/cms/arrow-right.svg" alt=""></a>
 </section></div>
 <section class="panel"><div class="row"><h2>Recent requests</h2><a href="/admin/inbox">View all →</a></div>
 @include('admin.rows',['items'=>$latest])

@@ -6,7 +6,7 @@ footer.basefoot{background:var(--paper);padding:clamp(32px,4vw,62px) 0 0;display
 .summitcopy .btn:hover{background:#0b3cab}
 .chatnow{gap:8px;font-size:15px;font-weight:600;color:#102a45;padding:12px 0}
 .chatnow i,.network i{display:block;width:18px;height:18px;background:currentColor;mask:var(--social) center/contain no-repeat}
-.chatnow i{--social:url(/assets/tech/whatsapp.svg);width:20px;height:20px}
+.chatnow i{--social:var(--vz-whatsapp-svg,url(/assets/tech/whatsapp.svg));width:20px;height:20px}
 .chatnow:hover{color:#066652}
 .footgrid{display:grid;grid-template-columns:1.7fr 1fr 1.2fr .78fr .65fr;gap:3%;padding:60px 0 46px}
 .reachus .brand{display:inline-flex;margin-bottom:24px}
@@ -83,7 +83,7 @@ footer.basefoot{background:linear-gradient(var(--soft),var(--paper) 80%);padding
 .vzFloat:hover{color:white}
 .vzFloat:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .vzGreen{background:linear-gradient(150deg,#20d871,#079856)}
-.vzGreen i{width:56%;height:56%;background:white;mask:url(tech/whatsapp.svg) center/contain no-repeat}
+.vzGreen i{width:56%;height:56%;background:white;mask:var(--vz-whatsapp-svg,url(tech/whatsapp.svg)) center/contain no-repeat}
 .vzRobot{background:linear-gradient(135deg,#078bff,#244af2 63%,#674ae7)}
 .vzRobot svg{width:62%}
 .vzRobot[aria-expanded=true] svg{display:none}

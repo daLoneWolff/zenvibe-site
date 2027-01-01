@@ -18,5 +18,6 @@ class DatabaseSeeder extends Seeder {
    Page::firstOrCreate(['path'=>$path],['section'=>$section,'label'=>$path?explode(' | ',$title)[0]:'Homepage','content'=>Site::copy($html)[1],'seo'=>$seo]);
   }
   \App\Models\Entry::install();
+  \App\Models\Entry::importExamples();
  }
 }

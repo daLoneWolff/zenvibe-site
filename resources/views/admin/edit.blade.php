@@ -16,6 +16,7 @@
 <input name="seo[{{$key}}]" value="{{old('seo.'.$key,$page->seo[$key])}}">
 @endif
 </label>
+@if($key==='image')@include('admin.picker',['field'=>'seo[image]'])@endif
 @endforeach
 <label>Search robots<select name="seo[robots]">@foreach(['index,follow','noindex,follow','index,nofollow','noindex,nofollow'] as $opt)<option @selected($page->seo['robots']===$opt)>{{$opt}}</option>@endforeach</select></label>
 </section></div>
@@ -26,6 +27,7 @@
 <div class="fieldgrid">
 @foreach($page->content as $i=>$text)
 <label>Block {{$i+1}}<textarea name="content[{{$i}}]" rows="{{mb_strlen($text)>130?5:2}}">{{old('content.'.$i,$text)}}</textarea></label>
+@if($key==='image')@include('admin.picker',['field'=>'seo[image]'])@endif
 @endforeach
 </div><button class="primary">Save changes</button></section>
 </form>
