@@ -108,7 +108,7 @@ document.querySelector('#showmap')?.addEventListener('click',function(){
  }
  const items=Array.from(listing.children),sort=document.querySelector('#ordering'),choices=[...document.querySelectorAll('[data-choice]')],bar=document.querySelector('.resultbar'),clear=bar.querySelector('button')
  const isProjects=listing.classList.contains('foliogrid')||!!sort
- const perPage=isProjects?6:4
+ const perPage=20
  const pager=document.createElement('nav')
  pager.className='vz-pagination'
  pager.setAttribute('aria-label',isProjects?'Projects pagination':'Blog pagination')
@@ -130,49 +130,41 @@ document.querySelector('#showmap')?.addEventListener('click',function(){
  function goPage(p){
   currentPage=p
   refresh(false)
-  const target=bar||listing
+  const target=listing
   if(target)target.scrollIntoView({behavior:'smooth',block:'start'})
  }
 
  function renderPager(totalPages){
-  if(totalPages<=1){pager.hidden=true;pager.innerHTML='';return}
-  pager.hidden=false
-  pager.innerHTML=''
-  const prev=document.createElement('button')
-  prev.type='button'
-  prev.className='vz-page-btn vz-page-nav'
-  prev.textContent='← Prev'
-  prev.disabled=currentPage<=1
-  prev.onclick=()=>{if(currentPage>1)goPage(currentPage-1)}
-  pager.append(prev)
-
-  for(const p of pageList(currentPage,totalPages)){
-   if(p==='…'){
-    const dots=document.createElement('span')
-    dots.className='vz-page-dots'
-    dots.textContent='…'
-    dots.setAttribute('aria-hidden','true')
-    pager.append(dots)
-   }else{
-    const btn=document.createElement('button')
-    btn.type='button'
-    btn.className='vz-page-btn'+(p===currentPage?' is-active':'')
-    btn.textContent=String(p)
-    if(p===currentPage)btn.setAttribute('aria-current','page')
-    btn.onclick=()=>{if(p!==currentPage)goPage(p)}
-    pager.append(btn)
-   }
+  pager.hidden=totalPages<=1;
+  pager.replaceChildren();
+  if(pager.hidden)return;
+  const base=isProjects?'/projects/':'/blog/';
+  function link(p,label,rel){
+   const disabled=p<1||p>totalPages;
+   const a=document.createElement(disabled?'span':'a');
+   a.className='vz-page-btn'+(rel?' vz-page-nav':'')+(p===currentPage?' is-active':'');
+   a.textContent=label;
+   if(disabled){a.setAttribute('aria-disabled','true');pager.append(a);return}
+   const query=new URLSearchParams();
+   if(search.value.trim())query.set('q',search.value.trim());
+   if(category)query.set('category',category);
+   if(tag)query.set('tag',tag);
+   if(Number(sort?.value))query.set('sort',sort.value);
+   if(p>1)query.set('page',p);
+   a.href=base+(query.size?'?'+query:'');
+   if(rel)a.rel=rel;
+   a.setAttribute('aria-label',rel?rel==='prev'?'Previous page':'Next page':'Page '+p);
+   if(p===currentPage)a.setAttribute('aria-current','page');
+   a.onclick=e=>{e.preventDefault();e.stopPropagation();if(currentPage!==p)goPage(p)};
+   pager.append(a);
   }
-
-  const next=document.createElement('button')
-  next.type='button'
-  next.className='vz-page-btn vz-page-nav'
-  next.textContent='Next →'
-  next.disabled=currentPage>=totalPages
-  next.onclick=()=>{if(currentPage<totalPages)goPage(currentPage+1)}
-  pager.append(next)
+  link(currentPage-1,'← Prev','prev');
+  for(const p of pageList(currentPage,totalPages)){
+   if(p==='…'){const el=document.createElement('span');el.textContent=p;pager.append(el)}
+   else link(p,String(p),'')
+  }
+  link(currentPage+1,'Next →','next');
  }
-
  function refresh(resetPage=true){
   if(resetPage)currentPage=1
   let q=search.value.trim().toLowerCase()
@@ -208,6 +200,14 @@ document.querySelector('#showmap')?.addEventListener('click',function(){
   if(tag)params.set('tag',tag)
   if(direction)params.set('sort',direction)
   if(currentPage>1)params.set('page',currentPage)
+  const canonical=document.querySelector('link[rel="canonical"]')
+  if(canonical){
+   const dest=new URL(canonical.href,location.href)
+   if(currentPage>1)dest.searchParams.set('page',currentPage)
+   else dest.searchParams.delete('page')
+   canonical.href=dest.href
+  }
+  if(window.updatePageSEO)window.updatePageSEO(currentPage)
   history.replaceState(null,'',location.pathname+(params.size?'?'+params:''))
  }
  const params=new URLSearchParams(location.search)
@@ -307,23 +307,23 @@ document.querySelector('#showmap')?.addEventListener('click',function(){
  }
 
  // 1. Testimonials page: 3 cards/row, 6 per page
- attachGridPagination(document.querySelector('.testimonials-sec .grid'),6,'Testimonials pagination',document.querySelector('.testimonials-sec'))
+ attachGridPagination(document.querySelector('.testimonials-sec .grid'),20,'Testimonials pagination',document.querySelector('.testimonials-sec'))
 
  // 2. Services page: 3 cards/row, 6 per page (synced with #filters tabs)
  const svcGrid=document.querySelector('#filters + .grid')
  if(svcGrid){
-  const updateSvc=attachGridPagination(svcGrid,6,'Services pagination',document.querySelector('#filters'))
+  const updateSvc=attachGridPagination(svcGrid,20,'Services pagination',document.querySelector('#filters'))
   if(updateSvc)document.addEventListener('vz:filters-changed',()=>updateSvc(true,false))
  }
 
  // 3. Our Solutions comparison grid: 3 cards/row, 6 per page
- attachGridPagination(document.querySelector('.compare .grid'),6,'Solutions pagination',document.querySelector('.compare'))
+ attachGridPagination(document.querySelector('.compare .grid'),20,'Solutions pagination',document.querySelector('.compare'))
 
  // 4. Our Team / generic inner .box grids: 3 cards/row, 6 per page
  if(!document.body.classList.contains('is-home')){
   document.querySelectorAll('main .grid').forEach(g=>{
    if(!g.classList.contains('listing')&&!g.dataset.vzPaginated&&g.querySelector(':scope > .box')){
-    attachGridPagination(g,6,'Items pagination',g.closest('section')||g)
+    attachGridPagination(g,20,'Items pagination',g.closest('section')||g)
    }
   })
  }

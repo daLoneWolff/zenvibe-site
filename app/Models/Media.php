@@ -11,6 +11,8 @@ class Media extends \Illuminate\Database\Eloquent\Model {
  public function location(){return self::directory().'/'.basename($this->path);}
  public function inUse(){
   if(DB::table('image_placements')->where('media_id',$this->id)->exists())return true;
+  if(Studio::where('data','like','%'.basename($this->path).'%')->exists()||Page::where('custom','like','%'.basename($this->path).'%')->exists())return true;
+  if(Page::where('rich_body','like','%'.basename($this->path).'%')->exists()||Entry::where('details','like','%'.basename($this->path).'%')->exists())return true;
   if(Entry::where('image','like','%'.$this->path)->exists())return true;
   return Page::get(['seo'])->contains(fn($p)=>str_contains($p->seo['image']??'',$this->path));
  }
@@ -23,6 +25,7 @@ class Media extends \Illuminate\Database\Eloquent\Model {
   foreach($links as $link){
    $to=$all[$link->media_id];$from=$all[$link->source_id];
    $map[$from->path]=$to->path;
+   if($from->path==='/assets/vibezen-wordmark.svg')$map['/assets/vibezen-wordmark-compact.svg']=$to->path;
    if($to->alt||$from->alt)$alt[$to->path]=$to->alt?:$from->alt;
   }
   if(!$map&&!$alt)return $html;

@@ -30,34 +30,4 @@
  }
  const copy=one('[data-copy]')
  if(copy)copy.onclick=async()=>{try{await navigator.clipboard.writeText(copy.dataset.copy);copy.textContent='Copied'}catch{prompt('Copy image URL',copy.dataset.copy)}}
- const modal=one('#mediaPicker')
- if(!modal)return
- const open=one('[data-pick]'),field=open.dataset.pick,input=document.getElementsByName(field)[0],preview=open.nextElementSibling,grid=one('.mediaGrid',modal)
- function show(src){preview.hidden=!src;if(src)preview.src=src}
- if(field!=='target'){show(input.value);input.addEventListener('change',()=>show(input.value))}
- async function load(){
-  grid.textContent='Loading…'
-  try{
-   const res=await fetch('/admin/media/choices',{headers:{Accept:'application/json'},cache:'no-store'})
-   if(!res.ok)throw Error()
-   const list=await res.json()
-   grid.replaceChildren()
-   for(const item of list){
-    const card=document.createElement('button'),img=new Image(),title=document.createElement('b')
-    card.type='button';card.className='mediaTile';card.dataset.search=item.title+' '+item.path
-    img.loading='lazy';img.src=item.path;img.alt='';title.textContent=item.title
-    card.append(img,title)
-    card.onclick=()=>{
-     input.value=field==='target'?item.id:field==='image'?item.path:new URL(item.path,location.origin).href
-     show(item.path);modal.close()
-     if(one('#applyPlacement'))one('#applyPlacement').disabled=false
-    }
-    grid.append(card)
-   }
-   one('input',modal).oninput()
-  }catch{grid.textContent='Unable to load images. Check your login and refresh.'}
- }
- open.onclick=()=>{modal.showModal();load()}
- one('[data-close]',modal).onclick=()=>modal.close()
- one('[data-reload]',modal).onclick=load
-})()
+})();

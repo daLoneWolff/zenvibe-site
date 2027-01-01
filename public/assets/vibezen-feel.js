@@ -884,8 +884,14 @@
       apply(!currentlyDark);
     });
 
-    document.body.appendChild(btn);
-
+    const mobileSwitch=matchMedia('(max-width:1023px)');
+    function placeTheme(){
+      const menu=document.querySelector('.vz-header .header-actions .menu-toggle');
+      if(menu && mobileSwitch.matches)menu.before(btn);
+      else document.body.appendChild(btn);
+    }
+    placeTheme();
+    mobileSwitch.addEventListener('change',placeTheme);
     let isDark = true;
     try {
       const stored = localStorage.getItem("vz_dark_preview");
@@ -1057,6 +1063,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    initDarkThemePreview();
     initHero();
     initHeroTypewriter();
     initSmoothScroll();
@@ -1071,6 +1078,6 @@
     initFolioGallery3D();
     initChristmasPromo();
     initUxRedesignDemo();
-    initDarkThemePreview();
+
   });
 })();

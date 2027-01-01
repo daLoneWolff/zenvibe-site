@@ -1,6 +1,6 @@
-# Vibezen Technology CMS v0.3.0
+# Vibezen Technology CMS v0.6.0
 
-For existing sites read UPGRADE-v0.3.0.md first.
+For existing sites read UPGRADE-v0.6.0.md first. The importable SQL is for empty databases only.
 
 ## First run on localhost
 

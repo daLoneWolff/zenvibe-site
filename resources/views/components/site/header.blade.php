@@ -28,7 +28,13 @@
     <div class="header-pill">
       <a class="brand vz-brand" href="/" aria-label="Vibezen Technology, back to top">
         <span class="vz-wordmark-lockup">
+          @if(!empty(App\Models\Studio::options()['header_logo']))
+          <img class="vz-wordmark" src="{{ App\Models\Studio::options()['header_logo'] }}" width="164" height="42" alt="Vibezen">
+          @elseif(is_file(public_path('assets/vibezen-wordmark-compact.svg')))
           <img class="vz-wordmark" src="/assets/vibezen-wordmark-compact.svg?v={{ filemtime(public_path('assets/vibezen-wordmark-compact.svg')) }}" width="164" height="42" alt="Vibezen">
+          @else
+          <img class="vz-wordmark" src="/assets/vibezen-wordmark.svg" width="164" height="42" alt="Vibezen">
+          @endif
           <span class="vz-wordmark-sub" aria-hidden="true">TECHNOLOGY</span>
         </span>
       </a>
@@ -198,7 +204,7 @@
               <path d="M17 15 L86 49 L37 49 Z" fill="white" />
             </g>
           </svg>
-          Request a demo
+          Request for demo
         </a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-vz-menu-toggle>
           <span class="menu-bars" aria-hidden="true">
@@ -229,7 +235,7 @@
               <path d="M17 15 L86 49 L37 49 Z" fill="white" />
             </g>
           </svg>
-          Request a demo
+          Request for demo
         </a>
       </div>
       <div class="mobile-contact">

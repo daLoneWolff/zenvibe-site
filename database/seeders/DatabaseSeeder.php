@@ -19,5 +19,6 @@ class DatabaseSeeder extends Seeder {
   }
   \App\Models\Entry::install();
   \App\Models\Entry::importExamples();
+  \App\Models\Topic::install();
  }
 }

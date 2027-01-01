@@ -29,10 +29,11 @@
 })()
 
 ;(()=>{
- const wa='https://wa.me/9779746230853'
+ const wa=document.querySelector('.vz-footer-socials a[aria-label="WhatsApp" i]')?.href||'https://wa.me/9779746230853'
+ const safeWa=wa.replace(/&/g,'&amp;').replace(/"/g,'&quot;')
  const dock=document.createElement('div')
  dock.className='vzDock'
- dock.innerHTML=`<a class="vzFloat vzGreen" href="${wa}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i></i></a>
+ dock.innerHTML=`<a class="vzFloat vzGreen" href="${safeWa}" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
  <button type="button" class="vzFloat vzRobot" aria-expanded="false" aria-controls="vzHelper" aria-label="Open AI assistant">
  <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8V5M3 15v5m26-5v5"/><circle cx="16" cy="3.5" r="1.1"/><rect x="6" y="8" width="20" height="18" rx="6"/><path d="M12 15v2m8-2v2m-7 4q3 2 6 0"/></svg></button>
  <div id="vzHelper" role="dialog" aria-label="Vibezen AI assistant" data-lenis-prevent hidden>
@@ -41,11 +42,19 @@
  <div class="vzMessages" role="log" aria-label="Conversation" aria-live="polite" data-lenis-prevent></div>
  <div class="vzChoices"></div>
  <form class="vzChatForm"><input type="text" class="vzChatInput" placeholder="Ask about our services, pricing..." maxlength="1500" autocomplete="off" aria-label="Type your message"><button type="submit" class="vzChatSend" aria-label="Send message"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.478 2.404a.75.75 0 0 0-.926.941l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.404Z"/></svg></button></form>
- <a class="vzHuman" href="${wa}" target="_blank" rel="noopener noreferrer">Talk to our team on WhatsApp</a></div>`
+ <a class="vzHuman" href="${safeWa}" target="_blank" rel="noopener noreferrer">Talk to our team on WhatsApp</a></div>`
+ if(!wa)dock.querySelectorAll('.vzGreen,.vzHuman').forEach(a=>a.hidden=true)
  document.body.append(dock)
  const get=s=>dock.querySelector(s)
  const toggle=get('.vzRobot'),panel=get('#vzHelper'),close=get('.vzClose'),pullBar=get('.vzPull'),pullText=pullBar.querySelector('span'),log=get('.vzMessages'),choices=get('.vzChoices'),form=get('.vzChatForm'),input=get('.vzChatInput'),sendBtn=get('.vzChatSend')
- const starters=['What services do you offer?','Tell me about software pricing','How do I request a demo?','Where is Vibezen located?']
+ const assistant=JSON.parse(document.querySelector('meta[name="vz-assistant"]')?.content||'{}')
+ if(assistant.mode==='off'){toggle.remove();panel.remove();return}
+ if(assistant.name){
+  get('.vzCapBrand strong').textContent=assistant.name
+  panel.setAttribute('aria-label',assistant.name)
+ }
+ const starters=(assistant.starters||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean).slice(0,8)
+
  let conversationId=null
  try{conversationId=sessionStorage.getItem('vz_chat_conv')||null}catch{}
  let busy=false
@@ -150,7 +159,7 @@
   conversationId=null
   try{sessionStorage.removeItem('vz_chat_conv')}catch{}
   log.innerHTML=''
-  say("Namaste! I'm the Vibezen AI assistant. Ask me anything about our services, software solutions, hosting, or starting a project.")
+  say(assistant.welcome||'Namaste! How can we help?')
   renderStarters()
  }
 

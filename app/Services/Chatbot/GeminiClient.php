@@ -13,9 +13,9 @@ class GeminiClient
 
     public function __construct()
     {
-        $this->apiKey = (string) env('GEMINI_API_KEY', '');
-        $this->chatModel = (string) env('GEMINI_MODEL', 'gemini-3.5-flash-lite');
-        $this->embeddingModel = (string) env('GEMINI_EMBEDDING_MODEL', 'gemini-embedding-001');
+        $this->apiKey = (string) config('chatbot.key');
+        $this->chatModel = (string) config('chatbot.model');
+        $this->embeddingModel = (string) config('chatbot.embedding');
     }
 
     public function isConfigured(): bool

@@ -8,7 +8,7 @@ class Admin {
  const PALETTE=['blue'=>'#155afa','accent'=>'#1155d5','ink'=>'#091832','paper'=>'#ffffff','soft'=>'#f5f8fe'];
  public function login(Request $r){
   $credentials=$r->validate(['email'=>'required|email','password'=>'required|string|max:100']);
-  if(!Auth::attempt($credentials))return back()->withErrors(['email'=>'Check your email and password.']);
+  if(!Auth::attempt($credentials+['active'=>1]))return back()->withErrors(['email'=>'Check your email and password.']);
   $r->session()->regenerate();
   return redirect('/admin');
  }
@@ -30,11 +30,11 @@ class Admin {
    $like=addcslashes(mb_substr($r->string('q')->toString(),0,100),'\\%_');
    $q->where('label','like','%'.$like.'%');
   }
-  return view('admin.pages',['pages'=>$q->get()]);
+  return view('admin.pages',['pages'=>$q->paginate(20)->withQueryString()]);
  }
  public function edit(Page $page){return view('admin.edit',compact('page'));}
  public function save(Request $r,Page $page){
-  $rules=['revision'=>'required|integer','content'=>'required|array','content.*'=>'nullable|string|max:6000','seo'=>'required|array'];
+  $rules=['revision'=>'required|integer','rich_body'=>'nullable|string|max:120000','content'=>'sometimes|array','content.*'=>'nullable|string|max:6000','seo'=>'required|array'];
   foreach($page->seo as $k=>$v)$rules['seo.'.$k]=match($k){
    'canonical','image'=>'required|url:http,https|max:2048',
    'robots'=>['required',Rule::in(['index,follow','noindex,follow','index,nofollow','noindex,nofollow'])],
@@ -43,9 +43,9 @@ class Admin {
   };
   $r->validate($rules);
   $content=$page->content;$seo=$page->seo;
-  foreach($content as $k=>$v)if(array_key_exists($k,$r->content))$content[$k]=(string)$r->content[$k];
+  foreach($content as $k=>$v)if(array_key_exists($k,$r->input('content',[])))$content[$k]=(string)$r->content[$k];
   foreach($seo as $k=>$v)$seo[$k]=(string)($r->seo[$k]??'');
-  $saved=Page::whereKey($page->id)->where('revision',$r->revision)->update(['seo'=>json_encode($seo,JSON_THROW_ON_ERROR),'content'=>json_encode($content,JSON_THROW_ON_ERROR),'revision'=>DB::raw('revision+1')]);
+  $saved=Page::whereKey($page->id)->where('revision',$r->revision)->update(['rich_body'=>$r->has('rich_body')?\App\Rich::clean($r->input('rich_body')):$page->rich_body,'seo'=>json_encode($seo,JSON_THROW_ON_ERROR),'content'=>json_encode($content,JSON_THROW_ON_ERROR),'revision'=>DB::raw('revision+1')]);
   if(!$saved)return back()->withErrors(['revision'=>'This page changed in another session. Reload before editing.']);
   return back()->with('ok','Page updated.');
  }

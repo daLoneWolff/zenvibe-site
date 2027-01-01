@@ -25,27 +25,16 @@ Artisan::command('chatbot:index {--file= : Optional path to a .pdf, .docx, .txt,
         return 1;
     }
 
-    $file = $this->option('file');
-    if ($file) {
-        if (!is_file($file)) {
-            $this->error("File not found: {$file}");
-            return 1;
-        }
-        $chunks = $rag->indexFile($file, $this->option('title') ?: null);
-        $this->info("Indexed {$file} ({$chunks} chunks).");
+    $library=app(\App\Services\Chatbot\LibraryIndex::class);
+    if($file=$this->option('file')){
+        $count=$library->file($file,$this->option('title')?:null);
+        $this->info("Indexed {$file} ({$count} chunks).");
         return 0;
     }
-
-    $cmsChunks = $rag->indexCmsPages();
-    $this->info("Indexed live CMS pages ({$cmsChunks} chunks).");
-
-    $docsDir = storage_path('app/chatbot-docs');
-    if (is_dir($docsDir)) {
-        foreach (glob($docsDir . '/*.{pdf,docx,txt,md}', GLOB_BRACE) ?: [] as $doc) {
-            $c = $rag->indexFile($doc);
-            $this->info('Indexed ' . basename($doc) . " ({$c} chunks).");
-        }
+    foreach($library->sources() as $source){
+        $n=$library->one($source);
+        $this->info("Indexed {$source['label']} ({$n} chunks).");
     }
-
+    $library->cleanCms();
     return 0;
 })->purpose('Index CMS pages and company documents (.pdf/.docx/.txt/.md) into the RAG chatbot');

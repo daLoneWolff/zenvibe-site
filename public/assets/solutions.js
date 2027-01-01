@@ -57,8 +57,8 @@
  const initial=el('.pxChat span')?.textContent
  all('#prompts button').forEach((b,i)=>b.onclick=()=>{
  el('.pxChat b').textContent=b.textContent
- el('.pxChat span').innerHTML=[initial,'The AI preview is NPR 2,999 per month. <a href="#pricing">Compare sample prices</a>.','You can <a href="tel:+9779746230853">call our team</a> or <a href="#request">request a guided demo</a>.'][i]
- if(root.id==='solutions')el('.pxChat span a[href^="#"]')?.setAttribute('href','/our-solutions/ai/'+(i===1?'#pricing':'#request'))
+ el('.pxChat span').innerHTML=[initial,'The AI preview is NPR 2,999 per month. <a href="#pricing">Compare sample prices</a>.','You can <a href="tel:+9779746230853">call our team</a> or <a href="/request-demo/?topic=ai">request a guided demo</a>.'][i]
+ if(root.id==='solutions')el('.pxChat span a[href^="#"]')?.setAttribute('href',(i===1?'/our-solutions/ai/#pricing':'/request-demo/?topic=ai'))
  show(el('.pxChat b'));show(el('.pxChat span'),280)
  })
  choose('.pxPrice .pxTabs',i=>{

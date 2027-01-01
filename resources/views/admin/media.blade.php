@@ -18,7 +18,7 @@
 @php($override=$used->firstWhere('scope','all'))
 <a class="mediaTile" href="/admin/media/{{$item->id}}" data-search="{{$item->title}} {{$item->alt}} {{$item->path}}" data-kind="{{$item->original?'site':'upload'}} {{$used->count()?'changed':''}}">
 <img loading="lazy" src="{{$override?$items->firstWhere('id',$override->media_id)->path:$item->path}}" alt="{{$item->alt}}">
-<b>{{$item->title}}</b><small>{{$used->count()?'Replaced':($item->original?'Site original':'Upload')}} · {{number_format($item->bytes/1024,1)}} KB</small></a>
+<b>{{$item->title}}</b><small>{{$used->count()?'Replaced':($item->original?'Site original':'Upload')}} · {{number_format($item->bytes/1024,1)}} KB</small><small style="display:block">{{$item->original?"Indexed":"Uploaded"}} · {{$item->created_at?->timezone("Asia/Kathmandu")->format("d M Y · H:i")??"Unknown"}} NPT</small></a>
 @endforeach
 </div></section>
 @endsection

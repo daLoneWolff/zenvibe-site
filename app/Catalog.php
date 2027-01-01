@@ -15,7 +15,7 @@ class Catalog {
   if($first)$parent->prepend($fragment);else $parent->append($fragment);
  }
  public function render($html,Page $page){
-  $groups=Entry::with('page:id,path')->orderBy('id')->get()->groupBy('module');
+  $groups=Entry::published()->with('page:id,path')->orderBy('id')->get()->groupBy('module');
   $this->d=Entry::dom($html);
   foreach(Entry::ROOT as $module=>$root){
    $items=$groups->get($module,collect());

@@ -1,0 +1,1 @@
+html:not([data-dark-style]) body#top{--original-mark:url("/vz7/logo-light.webp")}html:not([data-dark-style]) body#top .vz-header img.vz-wordmark{content:var(--original-mark);filter:none!important;object-fit:contain}

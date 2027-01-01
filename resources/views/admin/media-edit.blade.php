@@ -2,13 +2,15 @@
 @section('title','Image details')
 @section('body')
 <a href="/admin/media">← Media Library</a>
-<h1>{{$media->title}}</h1>
+<h1>{{$media->title}}</h1><small style="display:block">{{$media->original?"Indexed":"Uploaded"}} · {{$media->created_at?->timezone("Asia/Kathmandu")->format("d M Y · H:i")??"Unknown"}} NPT</small>
 <div class="columns"><div><section class="panel">
 <img class="mediaLarge" src="{{$media->path}}" alt="{{$media->alt}}">
 <div class="row"><small>{{$media->path}}</small><button type="button" data-copy="{{url($media->path)}}">Copy URL</button></div>
 <form method="post">@csrf @method('PUT')
 <label>Title<input name="title" required maxlength="180" value="{{old('title',$media->title)}}"></label>
 <label>Alt text<input name="alt" maxlength="250" value="{{old('alt',$media->alt)}}"></label>
+<label>Image caption<textarea name="caption" maxlength="1000">{{old('caption',$media->caption)}}</textarea></label>
+<label>Description<textarea name="description" maxlength="4000">{{old('description',$media->description)}}</textarea></label>
 <p>Leave blank to keep the original page descriptions.</p><button class="primary">Save details</button></form>
 </section></div>
 <section class="panel">

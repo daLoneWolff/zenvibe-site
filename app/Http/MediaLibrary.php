@@ -27,6 +27,7 @@ class MediaLibrary {
     }
    });
   }catch(\Throwable $e){File::delete($created);throw $e;}
+  if($r->expectsJson())return response()->json(['uploaded'=>array_map(fn($path)=>'/media/'.basename($path),$created)],201);
   return back()->with('ok',count($created).' images added to the library.');
  }
  public function serve(string $name){
@@ -40,7 +41,8 @@ class MediaLibrary {
    'links'=>DB::table('image_placements')->where('source_id',$media->id)->get()]);
  }
  public function update(Request $r,Media $media){
-  $media->update($r->validate(['title'=>'required|string|max:180','alt'=>'nullable|string|max:250']));
+  $media->update($r->validate(['title'=>'required|string|max:180','alt'=>'nullable|string|max:250','description'=>'nullable|string|max:4000','caption'=>'nullable|string|max:1000']));
+  if($r->expectsJson())return response()->json($media->fresh());
   return back()->with('ok','Image details updated.');
  }
  public function assign(Request $r,Media $media){

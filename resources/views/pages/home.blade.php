@@ -1,11 +1,12 @@
 @extends('layouts.public')
 
 @section('content')
-<div class="sky"><img src="/assets/kathmandu-team.jpg" alt="" loading="lazy" class="hero-bg"><div class="hero-shade" aria-hidden="true"></div><div class="wrap hero"><div class="copy">
+@php $hero=App\Models\Studio::options(); @endphp
+<div class="sky"><img src="{{$hero['background']??'/assets/kathmandu-team.jpg'}}" alt="" fetchpriority="high" class="hero-bg" ><div class="hero-shade" aria-hidden="true"></div><div class="wrap hero"><div class="copy">
 <div hidden aria-hidden="true"><em>growing</em><em>businesses.</em><p>We build websites, apps and business software, then help you reach more customers with digital marketing.</p></div>
-<h1>Let’s <i class="font-brush">vibe</i><br><i class="hero-type-wrap"><i class="hero-type-word" data-hero-type="Ideas Forward|Build Together">Ideas Forward</i><i class="hero-type-cursor" aria-hidden="true"></i></i></h1>
-<div class="hero-lead">We partner with businesses across Nepal to build and deploy websites, apps, and software solutions.</div>
-<div class="actions"><a class="btn" href="/services/">Explore services</a><a class="btn white" href="/our-solutions/">Our Solutions</a></div>
+<h1>{{$hero['opening']}} <i class="font-brush">{{$hero['brush_word']}}</i><br><i class="hero-type-wrap"><i class="hero-type-word" data-hero-type="{{implode('|',preg_split('/\R/',$hero['rotating_lines']))}}">{{preg_split('/\R/',$hero['rotating_lines'])[0]}}</i><i class="hero-type-cursor" aria-hidden="true"></i></i></h1>
+<div class="hero-lead">{{$hero['intro']}}</div>
+<div class="actions"><a class="btn" href="{{$hero['primary_url']}}">{{$hero['primary_label']}}</a><a class="btn white" href="{{$hero['secondary_url']}}">{{$hero['secondary_label']}}</a></div>
 <div class="hero-partners" aria-label="Trusted partners"><div class="hero-partners-track">
 @for($loopCopy = 0; $loopCopy < 2; $loopCopy++)
 <div class="hero-partners-set" @if($loopCopy === 1) aria-hidden="true" @endif>

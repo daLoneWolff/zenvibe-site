@@ -1,0 +1,32 @@
+#top #content .demo24{--paper:#fff;--title:#10213e;--copy:#526581;--edge:#dce5f1;--active:#185ed8;--soft:#edf5ff;--field:#fbfdff;background:radial-gradient(ellipse at 76% 40%,#dfecff,transparent 56%),linear-gradient(150deg,#fff,#f3f8ff);padding:clamp(116px,10vw,148px) 0 clamp(54px,7vw,96px);color:var(--title)}
+html[data-dark-style] #top #content .demo24{--paper:#111925;--title:#f4f8ff;--copy:#b3c2d9;--edge:#2e3d52;--active:#8bbdff;--soft:#1a3051;--field:#0c1421;background:radial-gradient(ellipse at 76% 40%,#142843,transparent 60%),#080e18}
+#top #content .demo24 .demoGrid{width:min(88%,1120px);margin:auto;display:grid;grid-template-columns:.94fr 1.06fr;gap:clamp(40px,6vw,90px);align-items:center}
+#top #content .demo24 .crumb{width:min(88%,1120px);margin:0 auto 34px;color:var(--copy);justify-content:flex-start}
+#top #content .demo24 .crumb a{color:var(--active)}
+#top #content .demo24 .overline{display:inline-flex;align-items:center;gap:10px;font:600 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.11em;color:var(--active)}
+#top #content .demo24 .overline:before{content:"";height:2px;width:28px;background:currentColor}
+#top #content .demo24 h1{font-size:clamp(38px,4vw,60px)!important;font-weight:650!important;line-height:1.13!important;letter-spacing:-.05em!important;margin:18px 0;color:var(--title)}
+#top #content .demo24 h1 span{color:var(--active);font:inherit!important;letter-spacing:inherit!important}
+#top #content .demo24 p{font:400 16px/1.65 Inter,sans-serif;color:var(--copy);margin:0 0 26px;max-width:49ch}
+#top #content .demo24 .pickDemo{display:grid;grid-template-columns:42px 1fr 20px;align-items:center;text-align:left;width:100%;gap:14px;padding:15px;margin:0 0 12px;border:1px solid var(--edge);background:var(--paper);color:var(--title);border-radius:16px;transition:background .2s,border-color .2s}
+#top #content .demo24 .pickDemo:is(:hover,[aria-pressed=true]){border-color:var(--active);background:var(--soft)}
+#top #content .demo24 .pickDemo svg{width:42px;height:42px;padding:10px;background:var(--soft);color:var(--active);border-radius:12px}
+#top #content .demo24 .pickDemo strong{display:block;font:600 16px/1.4 Inter,sans-serif;letter-spacing:-.02em}
+#top #content .demo24 .pickDemo small{display:block;color:var(--copy);font:400 13px/1.5 Inter,sans-serif;margin-top:3px}
+#top #content .demo24 .pickDemo i{width:18px;height:18px;border:1.5px solid #a0afc5;border-radius:50%}
+#top #content .demo24 .pickDemo[aria-pressed=true] i{border:5px solid #1966e5;background:white}
+#top #content .demo24 .walkForm{padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;background:var(--paper);border:1px solid var(--edge);border-radius:24px;box-shadow:0 18px 60px -28px #173f7a40;margin:0;color:var(--title)}
+#top #content .demo24 .walkForm>*{grid-column:1/-1;min-width:0}
+#top #content .demo24 .walkForm .half{grid-column:auto}
+#top #content .demo24 h2{font:600 26px/1.25 Inter,sans-serif!important;color:var(--title);letter-spacing:-.035em!important;margin:0}
+#top #content .demo24 .walkForm label{display:block;color:var(--title);font:550 14px/1.45 Inter,sans-serif!important}
+#top #content .demo24 .walkForm :is(input,select,textarea){display:block;font:400 15px/1.5 Inter,sans-serif!important;width:100%;margin:7px 0 0;background:var(--field);color:var(--title);border:1px solid var(--edge);border-radius:11px;padding:11px 12px;min-height:46px}
+#top #content .demo24 .walkForm textarea{min-height:94px;resize:vertical}
+#top #content .demo24 .walkForm .btn{width:100%;min-height:50px;border-radius:12px;background:#165ed9;color:white;display:flex;justify-content:center;align-items:center;gap:12px;font-size:16px}
+#top #content .demo24 .walkForm .btn:hover{background:#104dc2}
+#top #content .demo24 .walkForm small{color:var(--copy);text-align:center;font-size:13px}
+#top #content .demo24 .walkForm a{color:var(--active)}
+@media(max-width:960px){#top #content .demo24 .demoGrid{grid-template-columns:minmax(0,1fr);gap:22px}#top #content .demo24 :is(.crumb,.demoGrid){width:min(90%,650px)}#top #content .demo24 .crumb{margin-bottom:26px}}
+@media(max-width:550px){#top #content .demo24 .walkForm{grid-template-columns:minmax(0,1fr);padding:20px;gap:15px}#top #content .demo24 .pickDemo{grid-template-columns:36px 1fr 18px;gap:10px;padding:12px}#top #content .demo24 .pickDemo svg{width:36px;height:36px;padding:8px}#top #content .demo24 .walkForm :is(input,select,textarea){font-size:16px!important}}
+
+#request .walkForm [role=status]{padding:12px;background:var(--soft);color:var(--title);border-radius:10px}

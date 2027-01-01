@@ -4,6 +4,15 @@ use App\Site;
 use Illuminate\Support\Facades\DB;
 class Entry extends \Illuminate\Database\Eloquent\Model {
  protected $guarded=[];
+ protected $casts=['details'=>'array'];
+ public function scopePublished($q){
+  if(!\Illuminate\Support\Facades\Schema::hasColumn('entries','publication'))return $q;
+  $now=today()->toDateString();
+  return $q->where(fn($x)=>$x->where(fn($p)=>$p->where('module','!=','Projects')->where('publication','Published'))
+    ->orWhere(fn($p)=>$p->where('module','Projects')->where('publication','Live')
+      ->where(fn($v)=>$v->whereNull('launch_on')->orWhere('launch_on','<=',$now))
+      ->where(fn($v)=>$v->whereNull('expires_on')->orWhere('expires_on','>',$now))));
+ }
  const ROOT=['Services'=>'services','Solutions'=>'our-solutions','Projects'=>'projects','Blog'=>'blog','Clients'=>'our-clients','Reviews'=>'testimonials'];
  const SELECT=['Services'=>'a.tile','Solutions'=>'.compare .offer','Projects'=>'a.folio','Blog'=>'a.postcard','Clients'=>'.logoWall>div','Reviews'=>'.vzSlide'];
  const CATEGORIES=['Development','Hosting','Marketing','Design'];
@@ -41,6 +50,7 @@ class Entry extends \Illuminate\Database\Eloquent\Model {
       $page=Page::where('path',trim($link->getAttribute('href'),'/'))->firstOrFail();
       $fields+=['title'=>$txt('h2,h3'),'summary'=>$txt('p'),'page_id'=>$page->id,'category'=>$m==='Services'?self::CATEGORIES[(int)$node->getAttribute('data-cat')-1]:($node->getAttribute('data-category')??'')];
      }
+     if($m==='Projects'&&\Illuminate\Support\Facades\Schema::hasColumn('entries','publication'))$fields['publication']='Live';
      self::create($fields);
     }
    }

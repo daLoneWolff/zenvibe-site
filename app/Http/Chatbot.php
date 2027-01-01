@@ -19,11 +19,8 @@ class Chatbot
             'conversation_id' => 'nullable|uuid',
         ]);
 
-        if (!$this->rag->isConfigured()) {
-            return response()->json([
-                'error' => 'AI assistant is not configured yet. Please add GEMINI_API_KEY to your .env file.',
-            ], 503);
-        }
+        $mode=BotDesk::settings()['mode'];
+        if($mode==='off')return response()->json(['error'=>'The chat is currently offline.'],503);
 
         try {
             $sessionConv = $request->session()->get('vz_chat_conv');
@@ -32,7 +29,8 @@ class Chatbot
                 ? $sessionConv
                 : null;
 
-            $result = $this->rag->chat($data['question'], $boundConv);
+            $result = BotDesk::localReply($data['question'],$boundConv,$mode==='faq'||!$this->rag->isConfigured())
+                ?? $this->rag->chat($data['question'], $boundConv);
             if (!empty($result['conversation_id'])) {
                 $request->session()->put('vz_chat_conv', $result['conversation_id']);
             }
@@ -70,11 +68,12 @@ class Chatbot
 
         $file = $request->file('file');
         try {
-            $chunks = $this->rag->indexFile(
+            $chunks = DB::transaction(fn()=>$this->rag->indexFile(
                 $file->getRealPath(),
                 $request->input('title'),
                 $file->getClientOriginalName()
-            );
+            ));
+            if(!$chunks)return response()->json(['error'=>'No readable text was found.'],422);
         } catch (Throwable $e) {
             report($e);
             return response()->json([
@@ -102,7 +101,12 @@ class Chatbot
             return response()->json(['error' => 'GEMINI_API_KEY is not configured.'], 503);
         }
 
-        $chunks = $this->rag->indexCmsPages();
+        try {
+            $chunks = DB::transaction(fn()=>$this->rag->indexCmsPages());
+        } catch (Throwable $e) {
+            report($e);
+            return response()->json(['error'=>'Indexing failed. Existing documents were retained. Check your model, quota and server logs.'],502);
+        }
         return response()->json([
             'message' => 'CMS pages re-indexed successfully.',
             'chunks' => $chunks,

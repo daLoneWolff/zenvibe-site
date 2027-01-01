@@ -49,11 +49,6 @@
   @if(!empty($schema))
     <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) !!}</script>
   @endif
-  <meta name="keywords" content="{{ $seo['keywords'] ?? '' }}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ $seo['og_title'] ?: ($seo['title'] ?? '') }}">
-  <meta name="twitter:description" content="{{ $seo['og_description'] ?: ($seo['description'] ?? '') }}">
-  <meta name="twitter:image" content="{{ $seo['image'] ?? '' }}">
   @if(!empty($themeCss))
     <style>html:not([data-theme=dark]),html:not([data-theme=dark]) body{!! '{'.$themeCss.'}' !!}html:not([data-theme=dark]) .btn{background:var(--blue)}</style>
   @endif
@@ -74,7 +69,7 @@
   <script defer src="/assets/lenis.min.js"></script>
   <script defer src="/assets/vibezen-feel.js?v={{ filemtime(public_path('assets/vibezen-feel.js')) }}"></script>
   @if($isHome)
-    <script defer src="/assets/hero-spark.js?v={{ filemtime(public_path('assets/hero-spark.js')) }}"></script>
+    <script type="application/json" data-src="/assets/hero-spark.js?v={{ filemtime(public_path('assets/hero-spark.js')) }}"></script>
   @endif
 </body>
 </html>

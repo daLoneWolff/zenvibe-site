@@ -2,10 +2,15 @@
 namespace App\Models;
 class Page extends \Illuminate\Database\Eloquent\Model {
  protected $guarded=[];
- protected $casts=['content'=>'array','seo'=>'array'];
+ public function topics(){return $this->belongsToMany(Topic::class);}
+ protected $casts=['custom'=>'array','content'=>'array','seo'=>'array'];
+ public function scopePublished($q){
+  return $q->where('visible',true)->whereNotIn('pages.id',Entry::whereNotNull('page_id')->whereNotIn('id',Entry::published()->select('id'))->select('page_id'));
+ }
  public function checks():array {
   $s=$this->seo;
-  $text=implode(' ',$this->content);
+  $text=implode(' ',$this->content).' '.implode(' ',$this->custom['fields']??[]);
+  foreach($this->custom['blocks']??[] as $block)$text.=' '.$block['title'].' '.$block['copy'];
   $key=trim($s['focus']);
   return [
    'Title length (25–65)' => in_array(mb_strlen($s['title']),range(25,65)),

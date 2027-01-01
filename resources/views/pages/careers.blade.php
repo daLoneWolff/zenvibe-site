@@ -1,5 +1,4 @@
 @extends('layouts.public')
-
 @section('content')
-<div class="intro"><div class="wrap"><div class="crumb"><a href="/">Home</a><svg class="crumb-sep" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg><i class="crumb-current">Careers</i></div><h1>Careers</h1><p>Interested in building software for businesses in Nepal? Introduce yourself to our Kathmandu team.</p></div></div><section class=""><div class="wrap"><div class="split"><div><h2>Open applications</h2><p>There are currently no published job listings. You can send a portfolio and a short introduction for future roles in engineering, design or marketing.</p><a class="btn" href="mailto:vibezentechnology@gmail.com?subject=Open%20application">Email your portfolio</a></div><div><img loading="lazy" src="/assets/company/careers-workspace.jpg" alt="Designers and engineers collaborating at a studio desk"></div></div></div></section>
+<div data-vz-page="careers"></div>
 @endsection

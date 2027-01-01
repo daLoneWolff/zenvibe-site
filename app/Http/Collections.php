@@ -37,12 +37,31 @@ class Collections {
   if($module==='Services')$rules['category']=['required',Rule::in(Entry::CATEGORIES)];
   elseif(in_array($module,['Projects','Blog','Reviews']))$rules['category']='required|string|max:90';
   if($detail&&!$entry)$rules['slug']=['required','max:120','regex:/^[a-z0-9]+(-[a-z0-9]+)*$/D'];
-  if($detail&&$entry?->slot===null)$rules['body']='required|string|max:6000';
+  if($detail&&$entry?->slot===null)$rules['body']='nullable|string|max:6000';
   if($module==='Reviews')$rules['rating']='nullable|numeric|between:1,5|decimal:0,1';
+  if($module==='Blog'){
+   $rules['tag_names']=['nullable','string','max:2400',function($key,$value,$fail){
+    $tags=explode(',',$value);
+    if(count($tags)>30)$fail('Use up to 30 tags per article.');
+    foreach($tags as $tag)if(mb_strlen(trim($tag))>80||preg_match('/[\r\n]/',$tag))$fail('Each tag must fit on one line and be at most 80 characters.');
+   }];
+  }
+  $rules['publication']=['sometimes',Rule::in($module==='Projects'?['Live','Under construction','Expired','Draft']:['Published','Draft'])];
+  $rules['rich_body']='nullable|string|max:120000';
+  if($module==='Projects'){
+    $rules+=['launch_on'=>'nullable|date_format:Y-m-d','expires_on'=>'nullable|date_format:Y-m-d','build_date'=>'nullable|date_format:Y-m-d',
+    'client'=>'nullable|string|max:190','project_url'=>'nullable|url:http,https|max:1024','project_logo'=>'nullable|string|exists:media,path','technology'=>'nullable|string|max:512'];
+    if($r->filled('launch_on'))$rules['expires_on'].='|after:launch_on';
+  }
   $data=$r->validate($rules);
   DB::transaction(function()use($r,$data,$module,$entry,$detail){
    $item=$entry?$this->locked($entry,$r):new Entry(['module'=>$module]);
    $item->fill(array_intersect_key($data,array_flip(['title','summary','category','image','rating'])));
+   $item->publication=$data['publication']??$item->publication??($module==='Projects'?'Live':'Published');
+   if($module==='Projects'){
+    $item->launch_on=$data['launch_on']??null;$item->expires_on=$data['expires_on']??null;
+    $item->details=array_intersect_key($data,array_flip(['client','project_logo','project_url','build_date','technology']));
+   }
    $item->sample=!$detail&&$r->boolean('sample');
    if($detail){
     $p=$item->page;
@@ -57,13 +76,23 @@ class Collections {
      if($seo['description']===mb_substr($item->getOriginal('summary'),0,160))$seo['description']=mb_substr($item->summary,0,160);
      $p->seo=$seo;$p->revision++;
     }
-    if($item->slot===null)$p->content=[$data['body']];
+    if($item->slot===null)$p->content=[$data['body']??($p->content[0]??'')];
+    if($r->has('rich_body'))$p->rich_body=\App\Rich::clean($data['rich_body']??'');
     $p->label=$item->title;$p->save();$item->page_id=$p->id;
    }
    if($entry)$item->version++;
    $item->save();
+   if($module==='Blog'&&$r->has('tag_names')){
+    $keep=$p->topics()->whereKind('faqs')->pluck('topics.id')->all();
+    $names=collect(explode(',',(string)($data['tag_names']??'')))->map(fn($v)=>trim($v))->reject(fn($v)=>$v==='')->unique(fn($v)=>mb_strtolower($v));
+    foreach($names as $name){
+     $tag=\App\Models\Topic::firstOrCreate(['kind'=>'tags','name'=>$name],['published'=>true,'position'=>1+\App\Models\Topic::whereKind('tags')->max('position')]);
+     $keep[]=$tag->id;
+    }
+    $p->topics()->sync($keep);
+   }
   });
-  return redirect('/admin/collections/'.$module)->with('ok','Saved and published.');
+  return redirect('/admin/collections/'.$module)->with('ok','Changes saved.');
  }
  public function destroy(Request $r,string $module,Entry $entry){
   abort_unless($entry->module===$module,404);

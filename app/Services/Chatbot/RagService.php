@@ -38,6 +38,7 @@ class RagService
 
         foreach ($chunks as $idx => $content) {
             $embedding = $this->gemini->embed($content);
+            if(!$embedding)throw new \RuntimeException('No embedding returned.');
             DB::table('chatbot_chunks')->insert([
                 'document_id' => $docId,
                 'chunk_index' => $idx,
@@ -50,48 +51,42 @@ class RagService
         return count($chunks);
     }
 
-    public function indexFile(string $path, ?string $title = null, ?string $originalName = null): int
+    public function indexFile(string $path, ?string $title = null, ?string $originalName = null, string $sourceType='upload'): int
     {
         $name = $originalName ?: basename($path);
         $ext = pathinfo($name, PATHINFO_EXTENSION);
         $text = $this->extractor->extractFromPath($path, $ext);
         $docTitle = $title ?: pathinfo($name, PATHINFO_FILENAME);
 
-        return $this->indexText($docTitle, $text, 'upload', $name);
+        return $this->indexText($docTitle, $text, $sourceType, $name);
     }
 
     public function indexCmsPages(): int
     {
-        DB::table('chatbot_documents')->where('source_type', 'cms')->delete();
+        $library=new LibraryIndex($this);
+        $total=0;
+        foreach($library->sources() as $source)if($source['kind']==='cms')$total+=$library->one($source);
+        $library->cleanCms();
+        return $total;
+    }
 
-        $totalChunks = 0;
+    public function indexPage(?Page $page):int
+    {
+        if(!$page){
+        $settings=\App\Models\Studio::options();
+        $coreProfile=implode("\n",array_filter(array_intersect_key($settings,array_flip(['email','extra_email','phone','location']))));
+        return $this->indexText('Vibezen Company Profile & Contact', $coreProfile, 'cms', 'company-profile');
 
-        // Always index core company contact details (numeric phone numbers aren't stored in Site::copy letter-only blocks)
-        $coreProfile = implode("\n", [
-            'Vibezen Technology — Official Contact & Company Information',
-            'Company Name: Vibezen Technology',
-            'Phone Number / Contact Number / Call Us: +977 9746230853',
-            'WhatsApp: +977 9746230853 (https://wa.me/9779746230853)',
-            'Primary Email: info@vibezentechnology.com',
-            'Secondary / Careers Email: vibezentechnology@gmail.com',
-            'Head Office Address / Location: Kalanki, Ward 14, Kathmandu, Nepal',
-            'Sample Software Pricing (Preview): Construction Management NPR 4,999/month, Billing Software NPR 999/month, AI for Business NPR 2,999/month.',
-            'Sample Web Hosting Plans (Preview): Starter NPR 299/month, Business NPR 699/month, Cloud NPR 1,499/month.',
-        ]);
-        $totalChunks += $this->indexText('Vibezen Company Profile & Contact', $coreProfile, 'cms', 'company-profile');
-
-        foreach (Page::all() as $page) {
-            $blocks = is_array($page->content) ? $page->content : [];
-            $lines = array_filter(array_map(fn ($b) => trim((string) $b), $blocks));
-            if ($lines === []) {
-                continue;
-            }
+        }
+            $doc=\App\Models\Entry::dom(\App\Site::render($page)->getContent());
+            foreach($doc->querySelectorAll('main form,main [hidden],main script,main style') as $el)$el->remove();
+            $lines=[];
+            foreach($doc->querySelectorAll('main h1,main h2,main h3,main p,main summary,main li,main .hero-lead,main .studioBlock,main [style*="pre-line"]') as $el)
+                if(trim($el->textContent)!=='')$lines[]=trim($el->textContent);
+            if (!$lines)return 0;
             $header = trim($page->label . ' (/' . trim($page->path, '/') . ')');
             $body = $header . "\n" . implode("\n", $lines);
-            $totalChunks += $this->indexText($page->label ?: $page->path, $body, 'cms', $page->path ?: 'home');
-        }
-
-        return $totalChunks;
+            return $this->indexText($page->label ?: $page->path, $body, 'cms', $page->path ?: 'home');
     }
 
     /**
@@ -131,7 +126,10 @@ class RagService
             return [];
         }
 
-        $rows = DB::table('chatbot_chunks')->select('id', 'document_id', 'content', 'embedding')->get();
+        $paths=Page::published()->get()->reject(fn($p)=>str_contains($p->seo['robots']??'','noindex'))->map(fn($p)=>$p->path?:'home')->push('company-profile');
+        $rows=DB::table('chatbot_chunks as c')->join('chatbot_documents as d','d.id','=','c.document_id')
+            ->where(fn($q)=>$q->where('d.source_type','!=','cms')->orWhereIn('d.file_name',$paths))
+            ->select('c.id','c.document_id','c.content','c.embedding')->get();
         $results = [];
 
         foreach ($rows as $row) {
@@ -279,23 +277,23 @@ PROMPT;
             $history
         ));
 
+        $brand=\App\Models\Studio::options();
+        $contact=implode(' · ',array_filter([$brand['phone'],$brand['email'],$brand['extra_email'],$brand['location']]));
+        $catalog=\App\Models\Entry::published()->whereIn('module',['Services','Solutions'])->pluck('title')->join(', ');
         $prompt = <<<PROMPT
 You are a friendly, persuasive consultative sales assistant for Vibezen Technology in Nepal.
 Your goal is to help visitors clearly understand how Vibezen can grow their business and gently guide them toward taking action (requesting a demo, getting a tailored quote, calling/WhatsApping our team, or starting a project).
 
 Verified Company Facts (always accurate — use whenever relevant):
 - Company: Vibezen Technology
-- Phone / WhatsApp: +977 9746230853
-- Email: info@vibezentechnology.com (Careers: vibezentechnology@gmail.com)
-- Office: Kalanki, Ward 14, Kathmandu, Nepal
-- Core Services: Website design & development, Mobile app development, Custom software (CRM/ERP/SaaS), Web hosting & server care, UI/UX design, Product branding, Digital marketing, Google Ads, Meta Ads, and SEO.
-- Ready-to-Demo Business Software (sample preview pricing): Construction Management (from NPR 4,999/month), Billing Software (from NPR 999/month), AI for Business (from NPR 2,999/month).
-- Sample Web Hosting Plans (preview): Starter (NPR 299/month), Business (NPR 699/month), Cloud (NPR 1,499/month).
+- Contact: {$contact}
+- Services and solutions: {$catalog}
+- Demo requests: /request-demo/
 
 Follow these rules carefully:
-1. Always share the exact facts from Verified Company Facts and Retrieved Company Information — especially phone number (+977 9746230853), email (info@vibezentechnology.com), services, and pricing when asked.
+1. Always share the exact facts from Verified Company Facts and Retrieved Company Information — especially published phone number and email, services, and pricing when asked.
 2. Sell the value naturally: connect services and software to real business outcomes (more customer enquiries, faster mobile experience, less manual paperwork, reliable local support in Nepal).
-3. End most replies with a brief, natural next step — such as asking a quick discovery question about their business/goals, inviting them to book a demo, or inviting them to call/WhatsApp +977 9746230853 for a tailored quote.
+3. End most replies with a brief, natural next step — such as asking a quick discovery question about their business/goals, inviting them to book a demo, or inviting them to contact the team for a tailored quote.
 4. Keep answers concise, warm, confident, and easy to scan (short paragraphs or brief bullet points). Never be pushy or robotic.
 5. Never invent prices, guarantees, or services not listed in Verified Company Facts or Retrieved Company Information. Always note that listed prices are sample/starting figures and we provide a confirmed written quote tailored to their scope.
 6. Use conversation history to handle follow-up questions seamlessly.
@@ -338,8 +336,11 @@ PROMPT;
         ));
 
         $scored = [];
-        foreach (Page::all() as $page) {
-            $blocks = is_array($page->content) ? $page->content : [];
+        foreach (Page::published()->get() as $page) {
+            if(str_contains($page->seo['robots']??'','noindex'))continue;
+            $blocks = $page->content??[];
+            $blocks=array_merge($blocks,$page->custom['fields']??[]);
+            foreach($page->custom['blocks']??[] as $block)$blocks[]=$block['title'].' '.$block['copy'];
             $text = trim($page->label . "\n" . implode("\n", array_map('strval', $blocks)));
             if ($text === '') {
                 continue;

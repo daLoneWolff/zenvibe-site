@@ -1,0 +1,8 @@
+@font-face{font-family:VZInter;src:url('/vz7/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+html[data-vz-admin] body,html[data-vz-admin] body :is(h1,h2,h3,h4,h5,h6,a,span,p,th,td,label,button,select,input,textarea,summary,strong,small),
+html body#top.vz-body,html body#top.vz-body :is(p,li,button,input,textarea,select,a,label,small,.hero-lead,blockquote,dt,dd,summary,figcaption){font-family:VZInter,Inter,sans-serif!important}
+html body#top.vz-heading :is(h1,h2,h3,h4,h5,h6),html body#top.vz-heading main#content :is(h1,h2,h3,h4,h5,h6),html[data-vz-admin] body :is(h1,h2,h3,h4,h5,h6){font-family:VZInter,Inter,sans-serif!important;font-weight:600!important}
+html body#top.vz-body :is(button,label,.btn),html[data-vz-admin] body :is(button,label){font-weight:500!important}
+[data-vz7]{display:block}
+html[data-vz-admin] body :is(input,textarea,select,p){font-weight:400}
+html[data-vz-admin] body :is(label,button,nav a){font-weight:500}
