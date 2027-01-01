@@ -49,8 +49,10 @@ desktop.addEventListener('change',resizeMenu);resizeMenu()
 }catch(_e){}
 for(const s of ['#filters','.industry'])all(s+' button').forEach((b,i,list)=>b.onclick=()=>{
  list.forEach(x=>x.setAttribute('aria-pressed',x===b))
- if(s==='#filters')all('[data-cat]').forEach(x=>x.hidden=i!==0&&Number(x.dataset.cat)!==i)
- else all('.panel').forEach((x,j)=>x.hidden=i!==j)
+ if(s==='#filters'){
+  all('[data-cat]').forEach(x=>x.dataset.filterOut=(i!==0&&Number(x.dataset.cat)!==i)?'1':'')
+  document.dispatchEvent(new CustomEvent('vz:filters-changed'))
+ }else all('.panel').forEach((x,j)=>x.hidden=i!==j)
 })
 if($('#search'))$('#search').oninput=e=>{all('article details').forEach(x=>x.hidden=!x.textContent.toLowerCase().includes(e.target.value.toLowerCase().trim()));$('#empty').hidden=!!$('article details:not([hidden])')}
 if($('#qty'))$('#qty').oninput=e=>$('#qty').closest('.demo').querySelector('output').textContent=e.target.value&&e.target.validity.valid?'NPR '+(750*e.target.value).toLocaleString('en-IN'):'Enter 1 to 999 units'
@@ -105,35 +107,226 @@ document.querySelector('#showmap')?.addEventListener('click',function(){
   return
  }
  const items=Array.from(listing.children),sort=document.querySelector('#ordering'),choices=[...document.querySelectorAll('[data-choice]')],bar=document.querySelector('.resultbar'),clear=bar.querySelector('button')
- let category='',tag=''
- function refresh(){
-  let q=search.value.trim().toLowerCase(),count=0
+ const isProjects=listing.classList.contains('foliogrid')||!!sort
+ const perPage=isProjects?6:4
+ const pager=document.createElement('nav')
+ pager.className='vz-pagination'
+ pager.setAttribute('aria-label',isProjects?'Projects pagination':'Blog pagination')
+ pager.hidden=true
+ listing.insertAdjacentElement('afterend',pager)
+
+ let category='',tag='',currentPage=1
+
+ function pageList(cur,total){
+  if(total<=7)return Array.from({length:total},(_,i)=>i+1)
+  const out=[1]
+  if(cur>3)out.push('…')
+  for(let p=Math.max(2,cur-1);p<=Math.min(total-1,cur+1);p++)out.push(p)
+  if(cur<total-2)out.push('…')
+  out.push(total)
+  return out
+ }
+
+ function goPage(p){
+  currentPage=p
+  refresh(false)
+  const target=bar||listing
+  if(target)target.scrollIntoView({behavior:'smooth',block:'start'})
+ }
+
+ function renderPager(totalPages){
+  if(totalPages<=1){pager.hidden=true;pager.innerHTML='';return}
+  pager.hidden=false
+  pager.innerHTML=''
+  const prev=document.createElement('button')
+  prev.type='button'
+  prev.className='vz-page-btn vz-page-nav'
+  prev.textContent='← Prev'
+  prev.disabled=currentPage<=1
+  prev.onclick=()=>{if(currentPage>1)goPage(currentPage-1)}
+  pager.append(prev)
+
+  for(const p of pageList(currentPage,totalPages)){
+   if(p==='…'){
+    const dots=document.createElement('span')
+    dots.className='vz-page-dots'
+    dots.textContent='…'
+    dots.setAttribute('aria-hidden','true')
+    pager.append(dots)
+   }else{
+    const btn=document.createElement('button')
+    btn.type='button'
+    btn.className='vz-page-btn'+(p===currentPage?' is-active':'')
+    btn.textContent=String(p)
+    if(p===currentPage)btn.setAttribute('aria-current','page')
+    btn.onclick=()=>{if(p!==currentPage)goPage(p)}
+    pager.append(btn)
+   }
+  }
+
+  const next=document.createElement('button')
+  next.type='button'
+  next.className='vz-page-btn vz-page-nav'
+  next.textContent='Next →'
+  next.disabled=currentPage>=totalPages
+  next.onclick=()=>{if(currentPage<totalPages)goPage(currentPage+1)}
+  pager.append(next)
+ }
+
+ function refresh(resetPage=true){
+  if(resetPage)currentPage=1
+  let q=search.value.trim().toLowerCase()
   const direction=Number(sort?.value||0)
   const sorted=direction?[...items].sort((a,b)=>direction*a.dataset.title.localeCompare(b.dataset.title)):items
+  const matched=[]
   sorted.forEach(el=>{
-   el.hidden=!!((category&&el.dataset.category!==category)||(tag&&!el.dataset.tags?.split(',').includes(tag))||!(el.textContent+' '+el.dataset.keywords+' '+el.dataset.category).toLowerCase().includes(q))
-   if(!el.hidden)count++
+   const ok=!((category&&el.dataset.category!==category)||(tag&&!el.dataset.tags?.split(',').includes(tag))||!(el.textContent+' '+el.dataset.keywords+' '+el.dataset.category).toLowerCase().includes(q))
+   if(ok)matched.push(el)
+   el.hidden=true
    listing.append(el)
   })
+  const count=matched.length
+  const totalPages=Math.max(1,Math.ceil(count/perPage))
+  if(currentPage>totalPages)currentPage=totalPages
+  const start=(currentPage-1)*perPage
+  const visible=matched.slice(start,start+perPage)
+  visible.forEach(el=>{el.hidden=false})
+  renderPager(totalPages)
+
   for(const b of choices)b.setAttribute('aria-pressed',b.dataset.choice===category)
-  bar.querySelector('span').textContent=(count?count+' of '+items.length+(sort?' projects':' articles'):'No matches. Try another search.')+(tag?' · '+tag:'')
+  const noun=isProjects?' projects':' articles'
+  const statusText=count
+   ?(totalPages>1
+     ?'Showing '+(start+1)+'–'+(start+visible.length)+' of '+count+noun
+     :count+' of '+items.length+noun)
+   :'No matches. Try another search.'
+  bar.querySelector('span').textContent=statusText+(tag?' · '+tag:'')
   clear.hidden=!(category||tag||q||direction)
   const params=new URLSearchParams()
   if(q)params.set('q',search.value)
   if(category)params.set('category',category)
   if(tag)params.set('tag',tag)
   if(direction)params.set('sort',direction)
+  if(currentPage>1)params.set('page',currentPage)
   history.replaceState(null,'',location.pathname+(params.size?'?'+params:''))
  }
  const params=new URLSearchParams(location.search)
  search.value=params.get('q')||''
  category=params.get('category')||'';tag=params.get('tag')||''
- if(sort){sort.value=params.get('sort')||'0';sort.onchange=refresh}
- search.oninput=refresh
- search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();refresh()}}
- clear.onclick=()=>{category=tag=search.value='';if(sort)sort.value='0';refresh()}
- for(const b of choices)b.onclick=()=>{category=b.dataset.choice;tag='';refresh()}
- refresh()
+ currentPage=Math.max(1,parseInt(params.get('page')||'1',10)||1)
+ if(sort){sort.value=params.get('sort')||'0';sort.onchange=()=>refresh(true)}
+ search.oninput=()=>refresh(true)
+ search.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();refresh(true)}}
+ clear.onclick=()=>{category=tag=search.value='';if(sort)sort.value='0';refresh(true)}
+ for(const b of choices)b.onclick=()=>{category=b.dataset.choice;tag='';refresh(true)}
+ refresh(false)
+})()
+
+;(()=>{
+ // Universal automatic pagination for all growing / CMS-driven card grids
+ function vzPageList(cur,total){
+  if(total<=7)return Array.from({length:total},(_,i)=>i+1)
+  const out=[1]
+  if(cur>3)out.push('…')
+  for(let p=Math.max(2,cur-1);p<=Math.min(total-1,cur+1);p++)out.push(p)
+  if(cur<total-2)out.push('…')
+  out.push(total)
+  return out
+ }
+
+ function attachGridPagination(container,perPage,label,scrollTarget){
+  if(!container||container.dataset.vzPaginated)return null
+  container.dataset.vzPaginated='1'
+  const items=Array.from(container.children).filter(el=>el.nodeType===1)
+  const pager=document.createElement('nav')
+  pager.className='vz-pagination'
+  pager.setAttribute('aria-label',label)
+  pager.hidden=true
+  container.insertAdjacentElement('afterend',pager)
+
+  let page=Math.max(1,parseInt(new URLSearchParams(location.search).get('page')||'1',10)||1)
+
+  function update(reset=false,shouldScroll=false){
+   if(reset)page=1
+   const matched=items.filter(el=>el.dataset.filterOut!=='1')
+   const totalPages=Math.max(1,Math.ceil(matched.length/perPage))
+   if(page>totalPages)page=totalPages
+   const start=(page-1)*perPage
+   items.forEach(el=>{el.hidden=true})
+   matched.slice(start,start+perPage).forEach(el=>{el.hidden=false})
+
+   if(totalPages<=1){
+    pager.hidden=true
+    pager.innerHTML=''
+   }else{
+    pager.hidden=false
+    pager.innerHTML=''
+    const prev=document.createElement('button')
+    prev.type='button'
+    prev.className='vz-page-btn vz-page-nav'
+    prev.textContent='← Prev'
+    prev.disabled=page<=1
+    prev.onclick=()=>{if(page>1){page--;update(false,true)}}
+    pager.append(prev)
+
+    for(const p of vzPageList(page,totalPages)){
+     if(p==='…'){
+      const dots=document.createElement('span')
+      dots.className='vz-page-dots'
+      dots.textContent='…'
+      dots.setAttribute('aria-hidden','true')
+      pager.append(dots)
+     }else{
+      const btn=document.createElement('button')
+      btn.type='button'
+      btn.className='vz-page-btn'+(p===page?' is-active':'')
+      btn.textContent=String(p)
+      if(p===page)btn.setAttribute('aria-current','page')
+      btn.onclick=()=>{if(p!==page){page=p;update(false,true)}}
+      pager.append(btn)
+     }
+    }
+
+    const next=document.createElement('button')
+    next.type='button'
+    next.className='vz-page-btn vz-page-nav'
+    next.textContent='Next →'
+    next.disabled=page>=totalPages
+    next.onclick=()=>{if(page<totalPages){page++;update(false,true)}}
+    pager.append(next)
+   }
+
+   if(shouldScroll){
+    const anchor=scrollTarget||container
+    anchor.scrollIntoView({behavior:'smooth',block:'start'})
+   }
+  }
+
+  update(false,false)
+  return update
+ }
+
+ // 1. Testimonials page: 3 cards/row, 6 per page
+ attachGridPagination(document.querySelector('.testimonials-sec .grid'),6,'Testimonials pagination',document.querySelector('.testimonials-sec'))
+
+ // 2. Services page: 3 cards/row, 6 per page (synced with #filters tabs)
+ const svcGrid=document.querySelector('#filters + .grid')
+ if(svcGrid){
+  const updateSvc=attachGridPagination(svcGrid,6,'Services pagination',document.querySelector('#filters'))
+  if(updateSvc)document.addEventListener('vz:filters-changed',()=>updateSvc(true,false))
+ }
+
+ // 3. Our Solutions comparison grid: 3 cards/row, 6 per page
+ attachGridPagination(document.querySelector('.compare .grid'),6,'Solutions pagination',document.querySelector('.compare'))
+
+ // 4. Our Team / generic inner .box grids: 3 cards/row, 6 per page
+ if(!document.body.classList.contains('is-home')){
+  document.querySelectorAll('main .grid').forEach(g=>{
+   if(!g.classList.contains('listing')&&!g.dataset.vzPaginated&&g.querySelector(':scope > .box')){
+    attachGridPagination(g,6,'Items pagination',g.closest('section')||g)
+   }
+  })
+ }
 })()
 
 ;(()=>{

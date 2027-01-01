@@ -353,3 +353,23 @@
  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-dark-style']})
  sync()
 })()
+
+;(()=>{
+ const wm=document.querySelector('.vz-footer .type-wordmark')
+ if(!wm||!('IntersectionObserver' in window))return
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ let armed=true,timer=0
+ new IntersectionObserver(entries=>{
+  const visible=!!entries[0]?.isIntersecting
+  if(visible&&armed){
+   armed=false
+   clearTimeout(timer)
+   wm.classList.add('is-wave')
+   timer=setTimeout(()=>wm.classList.remove('is-wave'),950)
+  }else if(!visible){
+   armed=true
+   clearTimeout(timer)
+   wm.classList.remove('is-wave')
+  }
+ },{threshold:0.35}).observe(wm)
+})()
